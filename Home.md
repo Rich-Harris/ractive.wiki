@@ -1,1 +1,4 @@
-Welcome to the Anglebars wiki!
+Anglebars wiki - under construction
+-----------------------------------
+
+* [[API reference]]
