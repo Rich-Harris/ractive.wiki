@@ -6,6 +6,7 @@ A `set` [event](Events) will be fired with `keypath` and `value` as arguments (o
 
 
 ### ractive.set( keypath, value[, callback] )
+Returns `ractive`
 
 * **keypath**  
     `String`  
@@ -19,6 +20,7 @@ A `set` [event](Events) will be fired with `keypath` and `value` as arguments (o
     A function that will be called, with `ractive` as `this`, as soon as all transitions triggered by the change (i.e. elements being added or removed) are complete
 
 ### ractive.set( map[, callback] )
+Returns `ractive`
 
 * **map**
     `Object`  
