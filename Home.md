@@ -1,4 +1,4 @@
-Anglebars wiki - under construction
------------------------------------
+Ractive wiki - under construction
+---------------------------------
 
 * [[API reference]]
