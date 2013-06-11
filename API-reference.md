@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[API reference]]
 
-### new Ractive( *options* )
+### ractive = new Ractive( *options* )
 
 Create a new Ractive instance using the following options (<b>bold</b> indicates required options).
     
