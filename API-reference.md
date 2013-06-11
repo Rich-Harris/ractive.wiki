@@ -51,3 +51,16 @@ Create a new Ractive instance using the following options (<b>bold</b> indicates
 
 
 ## Instance methods
+
+* [[ractive.set()]]
+* [[ractive.animate()]]
+* [[ractive.get()]]
+* [[ractive.update()]]
+* [[ractive.teardown()]]
+* [[ractive.observe()]]
+* [[ractive.on()]]
+* [[ractive.off()]]
+* [[ractive.fire()]]
+* [[ractive.bind()]]
+* [[ractive.unbind()]]
+* [[ractive.link()]]
