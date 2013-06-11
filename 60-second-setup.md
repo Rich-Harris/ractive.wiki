@@ -16,7 +16,7 @@ Let's say you have a blank `index.html` page:
 </html>
 ```
 
-[Download the latest released version of Ractive.js](https://raw.github.com/Rich-Harris/Ractive/master/Ractive.js) and put it in the same folder as `index.html`. Include it with a script tag just before the closing `</body>` tag:
+Download the [latest released version of Ractive.js](https://raw.github.com/Rich-Harris/Ractive/master/Ractive.js) and put it in the same folder as `index.html`. Include it with a script tag just before the closing `</body>` tag:
 
 ```html
 <body>
