@@ -2,6 +2,10 @@
 
 Updates data and triggers a re-render of any mustaches that are affected (directly or indirectly) by the change.
 
+A `set` [event](Events) will be fired with `keypath` and `value` as arguments (or `map`, if you set multiple options at once).
+
+If data changes as a result of the `set()` call, any [[observers]] of affected [keypaths](Keypath) will be notified.
+
 ### ractive.set( keypath, value[, callback] )
 
 * **keypath**  
