@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ [[60 second setup]]
 
-Let's say you have a blank `index.html` page:
+Create a folder with a blank `index.html` page:
 
 ```html
 <!doctype html>
