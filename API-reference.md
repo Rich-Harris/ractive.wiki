@@ -2,7 +2,7 @@
 
 ### new Ractive( *options* )
 
-Create a new Ractive instance using the following options (<b>*</b> indicates required options).
+Create a new Ractive instance using the following options (<b>bold</b> indicates required options).
     
 * <b>el</b>  
     `HTMLElement` or `String` or jQuery-like collection  
