@@ -84,5 +84,4 @@ That's it - you're in business.
 ### Next steps
 
 * You could pass in a template string as the `template` option, rather than the ID of a script tag complaining the template. If your template is more than a couple of lines you'll probably want to keep it in a separate file and load it (e.g. with `$.ajax`, if you're using jQuery)
-* As your app grows in complexity, you'll want to keep your application code (i.e. the bit that calls `new Ractive()`) in a separate file.
-* You may even want to build your app using AMD and RequireJS. See [[using Ractive with Require.js]].
+* As your app grows in complexity, you'll want to keep your application code (i.e. the bit that calls `new Ractive()`) in a separate file. You can also [use Ractive with RequireJS](using-Ractive-with-RequireJS).
