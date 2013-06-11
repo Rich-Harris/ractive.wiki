@@ -1,25 +1,22 @@
 > [Wiki](Home) ▸ [[API reference]]
 
-### new Anglebars( *options* )
+### new Ractive( *options* )
 
-Create a new Anglebars instance.
+Create a new Ractive instance.
 
 * `options`
     
-    * `el` **HTMLElement** or **string**
-    the container element to render to, or the ID string. If unspecified, the instance will not render until you explicity call `anglebars.render`
+    * **`el`** *HTMLElement* or *string* or *collection*
+    the container element to render to, or a jQuery collection or string that points to said container element (see [valid selectors](notes/Valid-selectors.md)).
 
     * `compiled` *object*
-    a precompiled template, as returned from `Anglebars.compile`. If absent, Anglebars will compile the supplied template
+    a precompiled template, as returned from `Ractive.parse`. If absent, Ractive will parse the supplied template
 
     * `template` *string*
     the template to use. This must be valid (if meaningless, until rendered) HTML
 
     * `partials` *object*
     a hash of strings representing partials (usage: `{ partial: 'I am a partial' }` -> `{{>partial}}`)
-
-    * `compiledPartials` *object*
-    a hash of compiled partials, as returned from `Anglebars.compile`. If absent, Angebars will compile `partials` automatically (if supplied)
 
     
 
