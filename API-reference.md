@@ -4,21 +4,21 @@
 
 Create a new Ractive instance using the following options (<b>*</b> indicates required options).
     
-#### *el
-*HTMLElement* or *string* or *collection*  
-the container element to render to, or a jQuery collection or string that points to said container element (see [valid selectors](notes/Valid-selectors.md)).
+* *el  
+    *HTMLElement* or *string* or *collection*  
+    the container element to render to, or a jQuery collection or string that points to said container element (see [valid selectors](notes/Valid-selectors.md)).
 
-#### *template
-*string* or *array* or *object*  
-the template to use. If this is a string, it must be valid (if meaningless, until rendered) HTML, otherwise this must be the output of [[Ractive.parse]].
+* *template  
+    *string* or *array* or *object*  
+    the template to use. If this is a string, it must be valid (if meaningless, until rendered) HTML, otherwise this must be the output of [[Ractive.parse]].
 
-#### partials
-*object*  
-a `key: value` hash, where `key` is the name of the partial (as referenced within templates as `{{>myPartial}}`), and `value` is either a valid template string or the output of [[Ractive.parse]]
+* partials  
+    *object*  
+    a `key: value` hash, where `key` is the name of the partial (as referenced within templates as `{{>myPartial}}`), and `value` is either a valid template string or the output of [[Ractive.parse]]
 
-#### data
-*object*  
-the data to initialise with
+* data  
+    *object*  
+    the data to initialise with
 
 #### transitions
 *object*  
