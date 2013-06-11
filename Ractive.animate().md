@@ -1,0 +1,3 @@
+Similar to [[ractive.set()]], this will update the data and re-render any affected mustaches (and notify [[observers]]).
+
+All animations are ...
