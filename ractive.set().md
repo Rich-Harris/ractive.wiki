@@ -12,20 +12,20 @@ Returns `ractive`
     `String`  
     The [keypath](Keypaths) of the data we're changing, e.g. `user` or `user.name` or `user.friends[1]`
 
-* **value**
+* **value**  
     The value we're changing it to. Can be a primitive or an object (or array), in which case dependants of *downstream keypaths* will also be re-rendered (if they have changed)
 
-* complete
-    `Function`
+* complete  
+    `Function`  
     A function that will be called, with `ractive` as `this`, as soon as all transitions triggered by the change (i.e. elements being added or removed) are complete
 
 ### ractive.set( map[, complete] )
 Returns `ractive`
 
-* **map**
+* **map**  
     `Object`  
     A hash of `keypath: value` pairs, as above
 
-* complete
-    `Function`
+* complete  
+    `Function`  
     As above
