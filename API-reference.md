@@ -20,31 +20,31 @@ Create a new Ractive instance using the following options (<b>bold</b> indicates
     `Object`  
     the data to initialise with
 
-* transitions
+* transitions  
     `Object`  
     a hash of transition functions specific to this instance, referenced within templates using `intro` and `outro` attributes on elements. See also [[Ractive.transitions]]
 
-* complete
+* complete  
     `Function`  
     a function that will be called when render is complete (i.e. all intro transitions have finished. If there are no intro transitions, this function will be called as soon as the instance is created)
 
-* bindings
+* bindings  
     `Array`  
     See [[Bindings]]
 
-* modifyArrays
+* modifyArrays  
     `Boolean`  
     Defaults to `true`. Whether or not to modify array mutator methods to enable frictionless data binding with lists (see [[array modification]]).
 
-* twoway
+* twoway  
     `Boolean`  
     Defaults to `true`. Whether or not two-way data binding is enabled (see [[two-way data binding]]).
 
-* lazy
+* lazy  
     `Boolean`  
     Defaults to `false`. If two-way data binding is enabled, whether to only update data based on text inputs on `change` and `blur` events, rather than any event (such as key events) that may result in new data
 
-* debug
+* debug  
     `Boolean`  
     Defaults to `false`. Whether to print console messages to help debug applications.
 
