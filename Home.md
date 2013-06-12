@@ -3,4 +3,11 @@ Ractive wiki - under construction
 
 * [[60 second setup]]
 * [[Glossary]]
+* [[Tips]]
 * [[API reference]]
+
+Other links
+-----------
+
+* [Main site](http://ractivejs.org)
+* [Tutorials](http://learn.ractivejs.org)
