@@ -23,3 +23,46 @@ ractive.get( 'foo.bar' ); // returns 'baz'
 ## Upstream and downstream keypaths
 
 In the example above, we say that `'foo.bar'` is a *downstream keypath* of `'foo'`, while `'foo'` is an *upstream keypath* of `'foo.bar'`.
+
+## Array versus dot notation
+
+The `'foo.bar'` keypath is an example of *dot notation*. With arrays, you can use dot notation or *array notation*, which may feel more familiar (internally, it gets converted to dot notation):
+
+```js
+ractive = new Ractive({
+  el: myContainer,
+  template: myTemplate,
+  data: {
+    list: [ 'a', 'b', 'c' ]
+  }
+});
+
+// Array notation
+ractive.get( 'list[0]' ); // returns 'a'
+
+// Dot notation
+ractive.get( 'list.0' ); // also returns 'a'
+```
+
+## Missing properties
+
+Ordinarily in JavaScript, trying to access a child property of an object that didn't exist would cause an error:
+
+```js
+data = { numbers: [ 1, 2, 3 ]};
+data.letters[0]; // throws an error - cannot read property '0' of undefined
+```
+
+Within Ractive, this will simply return `undefined`:
+
+```js
+ractive = new Ractive({
+  el: myContainer,
+  template: myTemplate,
+  data: {
+    numbers: [ 1, 2, 3 ]
+  }
+});
+
+ractive.get( 'letters[0]' ); // returns undefined
+```
