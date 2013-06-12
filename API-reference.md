@@ -64,4 +64,3 @@ TODO... parse options (sanitize etc)
 * [[ractive.fire()]]
 * [[ractive.bind()]]
 * [[ractive.unbind()]]
-* [[ractive.link()]]
