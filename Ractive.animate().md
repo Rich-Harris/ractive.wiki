@@ -26,12 +26,16 @@ Returns an `Object` with a `stop` method, which cancels the animation.
 
     * duration
         `Number`
-        How many milliseconds the animation should run for (defaults to 400)
+        Defaults to 400. How many milliseconds the animation should run for
 
     * easing
         `String` or `Function`
-        The name of an easing function on [[Ractive.easing]], or the easing function itself
+        Defaults to `'linear'`. The name of an easing function on [[Ractive.easing]], or the easing function itself
 
     * step
         `Function`
-        A function to be called on each step of the animation. Receives `t` and `value` as arguments, where
+        A function to be called on each step of the animation. Receives `t` and `value` as arguments, where `t` is the animation progress (between 0 and 1, as determined by the easing function) and `value` is the intermediate value at `t`
+
+    * complete
+        `Function`
+        A function to be called when the animation completes, with the same argument signature as `step` (i.e. `t` is `1`, and `value` is the destination value)
