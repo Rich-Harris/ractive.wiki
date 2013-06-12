@@ -49,6 +49,7 @@ Create a new Ractive instance using the following options (<b>bold</b> indicates
     Defaults to `false`. Whether to print console messages to help debug applications.
 
 
+TODO... parse options (sanitize etc)
 
 ## Instance methods
 
