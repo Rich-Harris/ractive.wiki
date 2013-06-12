@@ -64,3 +64,14 @@ TODO... parse options (sanitize etc)
 * [[ractive.fire()]]
 * [[ractive.bind()]]
 * [[ractive.unbind()]]
+
+
+## Static methods
+
+* [[Ractive.extend]]
+...more to come...
+
+## Shared properties
+
+* [[Ractive.transitions]]
+...more to come...
