@@ -1,0 +1,39 @@
+> [Wiki](Home) ▸ [[API reference]] ▸ [[ractive.teardown()]]
+
+Observes the data at a particular [keypath](Keypaths). Unless specified otherwise, the *observer* will be *initialised* once as soon as you create the observer, with `undefined` as `oldValue`. Thereafter it will be *notified* whenever the *observed keypath* changes.
+
+See [[observers]] for more detail.
+
+
+### ractive.observe( keypath, observer[, options] )
+Returns an object with a `cancel` method, for cancelling the observer
+
+* **keypath**  
+    `String`  
+    The [keypath](Keypaths) to observe
+
+* **observer**  
+    `Function`  
+    The function that will be called, with `newValue` and `oldValue` as arguments (see [[Observers]] for more nuance regarding these arguments), whenever the observed keypath changes value. By default the function will be called as `ractive` as `this`
+
+* options
+    `Object`  
+
+    * init  
+        `Boolean`
+        Defaults to `true`. Whether or not to initialise the observer, i.e. call the function with the current value of `keypath` as the first argument and `undefined` as the second
+
+    * context  
+        Defaults to `ractive`. The context the observer is called in (i.e. the value of `this`)
+
+
+### ractive.observe( map[, options] )
+Returns an object with a `cancel` method, for cancelling all observers
+
+* **map**  
+    `Object`
+    A map of `keypath: observer` pairs
+
+* options  
+    `Object`
+    As above.
