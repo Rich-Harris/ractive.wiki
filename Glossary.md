@@ -4,6 +4,10 @@ Ractive aims to be as self-explanatory as possible - you shouldn't have to trawl
 
 That said there are some concepts and terms which deserve explanation.
 
+* [[Mustache]]
+* [[Reference]]
 * [[Keypaths]]
+* [[Templates]]
+* [[Parsing]]
 
 ...more to come...
