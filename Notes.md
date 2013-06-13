@@ -2,3 +2,4 @@
 
 * [[Valid selectors]]
 * [[Preparsing]]
+* [[How Ractive differs from Mustache]]

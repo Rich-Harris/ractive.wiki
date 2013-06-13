@@ -8,25 +8,25 @@ You'd then use Ractive the same as you'd use any other module, such as in this (
 // define our main application, with an 'init' method to call when 
 // the DOM is ready etc
 define([ 'jquery', 'Ractive' ], function ( $, Ractive ) {
-	
-	'use strict';
+  
+  'use strict';
 
-	var app = {
-		init: function () {
-			
-			// load our template with jQuery AJAX
-			$.ajax( 'templates/main.html' ).then( function ( mainTemplate ) {
-				
-				// render our main view
-				this.mainView = new Ractive({
-					el: 'container',
-					template: mainTemplate
-				});
-			});
-		}
-	};
+  var app = {
+    init: function () {
+      
+      // load our template with jQuery AJAX
+      $.ajax( 'templates/main.html' ).then( function ( mainTemplate ) {
+        
+        // render our main view
+        this.mainView = new Ractive({
+          el: 'container',
+          template: mainTemplate
+        });
+      });
+    }
+  };
 
-	return app;
+  return app;
 
 });
 ```
@@ -41,21 +41,21 @@ Include the [RequireJS text loader plugin](https://github.com/requirejs/text) in
 // define our main application, with an 'init' method to call when 
 // the DOM is ready etc
 define([ 'Ractive', 'text!templates/main.html' ], function ( $, mainTemplate ) {
-	
-	'use strict';
+  
+  'use strict';
 
-	var app = {
-		init: function () {
-			
-			// render our main view
-			this.mainView = new Ractive({
-				el: 'container',
-				template: mainTemplate
-			});
-		}
-	};
+  var app = {
+    init: function () {
+      
+      // render our main view
+      this.mainView = new Ractive({
+        el: 'container',
+        template: mainTemplate
+      });
+    }
+  };
 
-	return app;
+  return app;
 
 });
 ```
@@ -68,21 +68,21 @@ Put the plugin in the same folder as the text loader plugin (which the Ractive p
 // define our main application, with an 'init' method to call when 
 // the DOM is ready etc
 define([ 'Ractive', 'rv!templates/main' ], function ( $, mainTemplate ) {
-	
-	'use strict';
+  
+  'use strict';
 
-	var app = {
-		init: function () {
-			
-			// render our main view
-			this.mainView = new Ractive({
-				el: 'container',
-				template: mainTemplate
-			});
-		}
-	};
+  var app = {
+    init: function () {
+      
+      // render our main view
+      this.mainView = new Ractive({
+        el: 'container',
+        template: mainTemplate
+      });
+    }
+  };
 
-	return app;
+  return app;
 
 });
 ```
