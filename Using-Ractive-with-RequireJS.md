@@ -40,7 +40,7 @@ Include the [RequireJS text loader plugin](https://github.com/requirejs/text) in
 ```js
 // define our main application, with an 'init' method to call when 
 // the DOM is ready etc
-define([ 'Ractive', 'text!templates/main.html' ], function ( $, mainTemplate ) {
+define([ 'Ractive', 'text!templates/main.html' ], function ( Ractive, mainTemplate ) {
   
   'use strict';
 
@@ -67,7 +67,7 @@ Put the plugin in the same folder as the text loader plugin (which the Ractive p
 ```js
 // define our main application, with an 'init' method to call when 
 // the DOM is ready etc
-define([ 'Ractive', 'rv!templates/main' ], function ( $, mainTemplate ) {
+define([ 'Ractive', 'rv!templates/main' ], function ( Ractive, mainTemplate ) {
   
   'use strict';
 
