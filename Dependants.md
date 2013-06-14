@@ -48,3 +48,6 @@ As well as expressions, [[observers]] respond to both upstream and downstream ch
 
 ## Expressions with multiple dependencies
 
+The expression `{{( a+b )}}` has two dependencies - `a` and `b` (or more accurately, whatever those [[references]] resolve to). The `_deps` graph actually includes objects representing those individual references, rather than the expression itself - the reference objects then notify the expression (if their value has changed) that it will need to re-evaluate itself.
+
+Because the expression has multiple dependencies, it won't trigger an update straight away - it will wait until all the new data has come in first. So doing `ractive.set({ a: 1, b: 2 })` will only trigger one update, not two.
