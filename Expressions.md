@@ -29,6 +29,7 @@ Or it could mean filtering a list to exclude certain records:
 {{#( exclude( list, 'N/A' ) )}}
   <li>{{author}}: {{title}}</li>
 {{/()}}
+</ul>
 ```
 
 These are all examples casually plucked from the air - whether they would be useful or not in real life depends on what you're trying to do. The point is that you can include more of your view logic at the declarative layer - the template - where it's easier to *reason about*.
