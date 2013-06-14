@@ -7,6 +7,8 @@ That said there are some concepts and terms which deserve explanation.
 * [[Mustaches]]
 * [[References]]
 * [[Keypaths]]
+* [[Parallel DOM]]
+* [[Dependants]]
 * [[Expressions]]
 * [[Templates]]
 * [[Parsing]]

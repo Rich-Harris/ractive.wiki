@@ -1,0 +1,68 @@
+> [Wiki](Home) ▸ [[Glossary]] ▸ [[Mustaches]]
+
+
+## What is Mustache?
+
+[Mustache](mustache.github.com) is one of the most popular templating languages. It's a very lightweight, readable syntax with a comprehensive specification - which means that implementations (such as Ractive) can test that they're doing things correctly.
+
+Other templating languages borrow liberally from Mustache. [Handlebars](handlebarsjs.com) has a mustache-like syntax, as does [Angular](angularjs.org).
+
+Ractive is completely backwards-compatible with Mustache*, but adds two additional features (index references and expressions) which are detailed below.
+
+
+## What are mustaches?
+
+Within this documentation, and within Ractive's code, 'mustache' means two things - a snippet of a template which uses mustache delimiters, such as `{{name}}`, and the object within our [[parallel DOM]] that is responsible for listening to data changes and updating the (real) DOM.
+
+We say that the `{{name}}` mustache has a *[reference](References)* of `name`. When it gets rendered, and we create the object whose job it is to represent `name` in the DOM, we attempt to *resolve the reference*, according to the current *[[context stack]]*. For example if we're in the `user` context, and `user` has a property of `name`, `name` will resolve to a [keypath](Keypaths) of `user.name`.
+
+As soon as the mustache knows what its keypath is (which may not be at render time, if data has not yet been set), it registers itself as a *[dependant](Dependants)* of the keypath. Then, whenever data changes, Ractive scans the dependency graph to see which mustaches need to update, and notifies them accordingly.
+
+As well as simple *interpolators* like `{{name}}`, the other mustaches types - sections, partials, and even delimiter changes - are supported. Consult the [tutorials](http://learn.ractivejs.org) to learn about these.
+
+
+## Extensions
+
+Ractive implements two key additional features that are not in the Mustache specification.
+
+
+### Index references
+
+Index references are a way of determining where we are within a list section. It's best explained with an example:
+
+```html
+{{#items:i}}
+  <!-- within here, {{i}} refers to the current index -->
+  <p>Item {{i}}: {{content}}</p>
+{{/items}}
+```
+
+If you then set `items` to `[{content: 'zero'}, {content: 'one'}, {content: 'two'}]`, the result would be
+
+```html
+<p>Item 0: zero</p>
+<p>Item 1: one</p>
+<p>Item 2: two</p>
+```
+
+This is particularly useful when you need to respond to user interaction, for example knowing which item a user has clicked on.
+
+
+### Expressions
+
+Expressions are a big topic, so they have a [page of their own](Expressions). But this section is about explaining the difference between vanilla Mustache and Ractive Mustache, so they deserve a mention here.
+
+You declare an expression within parentheses. For example this expression converts `num` to a percentage:
+
+```html
+{{( num * 100 )}}
+```
+
+The neat part is that this expression will recognise it has a dependency on whatever keypath `num` resolves to, and will re-evaluate whenever the value of `num` changes.
+
+Mustache fans may bristle at expressions - after all, the whole point is that mustache templates are *logic-less*, right? But what that really means is that the logic is *embedded in the syntax* (what are conditionals and iterators if not forms of logic?) rather than being language dependent. Expressions just allow you to add a little more, and insodoing make complex tasks simple.
+
+
+### Footnote
+
+*Ractive implements the Mustache specification as closely as possible. 100% compliance is impossible, because it's unlike other templating libraries - rather than turning a string into a string, Ractive turns a string into DOM, which has to be restringified so we can test compliance. Some things, like HTML entities, get lost in translation - it's unavoidable, and unimportant.
