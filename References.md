@@ -2,7 +2,7 @@
 
 Within this documentation, and within Ractive's code, a *reference* is a string that refers to a piece of data - in other words, within a `{{name}}` [mustache](Mustaches), `name` is the reference.
 
-By themselves, references are useless - they must *resolve* to a *[keypath](Keypaths)* before we can do anything with them (like render their value).
+By themselves, references are useless - they must *resolve* to a *[keypath](Keypaths)* before we can do anything with them (like render their value). If the reference exists with a section mustache, it may need to be resolved *in the context of that section*. In fact, because sections can be nested, we have to resolve each reference within its *context stack*.
 
 The resolution algorithm looks like this:
 
