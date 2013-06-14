@@ -19,7 +19,7 @@ Or it could mean formatting a currency so that `1.79` renders as `£1.79p`:
 Or it could mean adding a class based on some condition:
 
 ```html
-<a class='button {{( active ? 'on' : 'off' )}}'>switch</a>
+<a class='button {{( active ? "on" : "off" )}}'>switch</a>
 ```
 
 Or it could mean filtering a list to exclude certain records:
