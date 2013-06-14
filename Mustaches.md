@@ -45,7 +45,7 @@ If you then set `items` to `[{content: 'zero'}, {content: 'one'}, {content: 'two
 <p>Item 2: two</p>
 ```
 
-This is particularly useful when you need to respond to user interaction, for example knowing which item a user has clicked on.
+This is particularly useful when you need to respond to user interaction. For example you could add a `data-index='{{i}}'` attribute, then easily find which item a user clicked on.
 
 
 ### Expressions
