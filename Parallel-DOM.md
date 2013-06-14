@@ -9,8 +9,8 @@ You can inspect the parallel DOM to understand what's going on under the hood, i
 * `owner` - the *item* that owns this fragment (in the case of the root fragment, the same as `root`)
 * `items` - the items belonging to this fragment
 
-'Items' means elements, text nodes, and mustaches. Elements may have fragments of their own (i.e. if they have children). A partial mustache will have a fragment, and a section mustache will have zero or more fragments depending on the value of its keypath.
+*Items* means elements, text nodes, and mustaches. Elements may have fragments of their own (i.e. if they have children). A partial mustache will have a fragment, and a section mustache will have zero or more fragments depending on the value of its keypath.
 
-Elements may also have attributes, which have a different kind of fragment (a 'text fragment' as opposed to a 'DOM fragment'), containing text and mustaches.
+Elements may also have attributes, which have a different kind of fragment (a *text fragment* as opposed to a *DOM fragment*), containing text and mustaches.
 
 Each item has a `descriptor`, which is something like DNA. This comes straight from the [parsed template](Ractive.parse).
