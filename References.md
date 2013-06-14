@@ -10,9 +10,9 @@ The resolution algorithm looks like this:
 2. Find the innermost *context* on the current *[[context stack]]*.
 3. See if the keypath which is `context + '.' + reference` points to a value
 4. If so, resolve with that keypath
-5. Otherwise, remove the innermost context from the stack. Repeat 1-5.
+5. Otherwise, remove the innermost context from the stack. Repeat (1-5).
 6. See if `reference` is a valid keypath by itself. If so, resolve.
-7. If we couldn't resolve the reference, add it to the 'pending resolution' pile. Each time the data changes, repeat steps 1-7.
+7. If we couldn't resolve the reference, add it to the 'pending resolution' pile. Each time the data changes, repeat steps (1-7).
 
 
 ## Huh?
