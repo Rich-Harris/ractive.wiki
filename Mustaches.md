@@ -26,7 +26,7 @@ As well as simple *interpolators* like `{{name}}`, the other mustaches types - s
 Ractive implements two key additional features that are not in the Mustache specification.
 
 
-<a id='indexRefs'></a>
+<a name='indexRefs'></a>
 ### Index references
 
 Index references are a way of determining where we are within a list section. It's best explained with an example:
