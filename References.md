@@ -6,8 +6,8 @@ By themselves, references are useless - they must *resolve* to a *[keypath](Keyp
 
 The resolution algorithm looks like this:
 
-1. If the *[[context stack]]* is empty, skip to (6).
-2. Find the innermost *context* on the current context stack.
+1. If the context stack is empty, skip to (6).
+2. Find the innermost context on the current context stack.
 3. See if the keypath which is `context + '.' + reference` points to a value
 4. If so, resolve with that keypath
 5. Otherwise, remove the innermost context from the stack. Repeat (1-5).
