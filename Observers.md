@@ -16,7 +16,7 @@ model.set( 'myValue', 2 ); // alerts 'myValue changed to 2'
 
 This works because `Backbone.Model.prototype` inherits from `Backbone.Events`.
 
-Ractive implements pub/sub with `ractive.on()`, `ractive.off()` and `ractive.fire()`.
+Ractive implements pub/sub with [[ractive.on()]], [[ractive.off()]] and [[ractive.fire()]].
 
 
 ## Observing models with nested properties
