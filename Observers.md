@@ -59,7 +59,7 @@ ractive.set( 'foo.bar', 4 ); // alerts nothing; the observer was cancelled
 Observers are most useful in the context of [[two-way binding]].
 
 
-## A common gotcha
+## A 'gotcha' to be aware of
 
 Observers will be notified whenever the new value is not equal to the old value - *sort of*. 
 
