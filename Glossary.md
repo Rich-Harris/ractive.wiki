@@ -10,6 +10,7 @@ That said, if you're curious about some of the inner workings of Ractive, and wa
 * [[Parallel DOM]]
 * [[Dependants]]
 * [[Expressions]]
+* [[Observers]]
 * [[Templates]]
 * [[Parsing]]
 
