@@ -73,7 +73,7 @@ As anyone who has seen minified JavaScript can attest, JavaScript cares not one 
 
 (To minimise the risk of accidentally breaking things by including a string or property name in the expression that contains an underscore followed by an integer, we replace the underscore with an obscure character - '❖' - during transportation.)
 
-When we *evaluate* `{{( a + b )}}` or `{{( c+d )}}`, we can therefore use the same function but with different arguments. Recognising this, the function only gets compiled once, after which it is cached. (The cache is shared between all Ractive instances on the page.) Further, the result of the evaluation is itself cached (until one or more of the dependencies change), so you can repeat expressions as often as you like without creating extra work.
+When we *evaluate* `{{( a + b )}}` or `{{( c+d )}}`, we can therefore use the same function but with different arguments. Recognising this, the function only gets compiled once, after which it is cached. (The cache is shared between all Ractive instances on the page.) Further, the result of the evaluation is itself cached (until one or more of the dependencies change), so you can repeat expressions as often as you like without creating unnecessary work.
 
 All of this means that you could have an expression within a list section that was repeated 10,000 times, and the corresponding function would be created once *at most*, and only called when necessary.
 
