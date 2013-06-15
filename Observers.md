@@ -99,8 +99,8 @@ ractive = new Ractive({
 
 // We observe 'obj.a.b.c' indirectly, and directly
 ractive.observe({
-  'obj.a': function ( newA, oldA ) {
-    alert( 'Indirect observer: changed from ' + oldA.b.c + ' to ' + newA.b.c );
+  'obj': function ( newObj, oldObj ) {
+    alert( 'Indirect observer: changed from ' + oldObj.a.b.c + ' to ' + newObj.a.b.c );
   },
   'obj.a.b.c': function ( newC, oldC ) {
     alert( 'Direct observer: changed from ' + oldC + ' to ' + newC );
@@ -111,7 +111,7 @@ obj.a.b.c = 2;
 
 // The next line will cause two alerts:
 //   'Direct observer: changed from 1 to 2'
-//   'Indirect observer: changed from 2 to 2'
+//   'Indirect observer: changed from 2 to 2' - because oldObj === newObj
 ractive.set( 'obj', obj );
 ```
 
