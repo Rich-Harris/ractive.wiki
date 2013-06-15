@@ -46,6 +46,38 @@ These are, of course, JavaScript expressions. Almost any valid JavaScript expres
 
 Aside from a subset of global objects (e.g. `Math`, `Array`, `parseInt`, `encodeURIComponent` - full list below), any references must be to properties (however deeply nested) of the Ractive instance's data, rather than arbitrary variables. Reference resolution follows the [normal process](Resolutions).
 
+
+## Does this use `eval`?
+
+Yes and no. You've probably read that 'eval is evil', or some other such nonsense. The truth is that while it does get abused, and can theoretically introduce security risks when user input gets involved, there are some situations where it's both necessary and sensible.
+
+But repeatedly `eval`ing the same code is a performance disaster. Instead, we use the `Function` constructor, which is a form of `eval`, except that the code gets compiled once instead of every time it executes.
+
+
+## A note about efficiency
+
+Using the `Function` constructor instead of `eval` is just one way that Ractive optimises expressions. Consider a case like this:
+
+```html
+{{a}} + {{b}} = {{( a + b )}}
+{{c}} + {{d}} = {{( c+d )}}
+```
+
+At *parse time*, Ractive generates an [abstract syntax tree](http://en.wikipedia.org/wiki/Abstract_syntax_tree) (AST) from these expressions, to verify that it's a valid expression and to extract any references that are used. It then 'stringifies' the AST, so that the expression can later be compiled into a function.
+
+As anyone who has seen minified JavaScript can attest, JavaScript cares not one fig what your variables are called. It also doesn't care about whitespace. So both of the expressions can be stringified the same way:
+
+```js
+"_0+_1"
+```
+
+(To minimise the risk of accidentally breaking things by including a string or property name in the expression that contains an underscore followed by an integer, we replace the underscore with an obscure character - '❖' - during transportation.)
+
+When we *evaluate* `{{( a + b )}}` or `{{( c+d )}}`, we can therefore use the same function but with different arguments. Recognising this, the function only gets compiled once, after which it is cached. (The cache is shared between all Ractive instances on the page.) Further, the result of the evaluation is itself cached (until one or more of the dependencies change), so you can repeat expressions as often as you like without creating extra work.
+
+All of this means that you could have an expression within a list section that was repeated 10,000 times, and the corresponding function would be created once *at most*, and only called when necessary.
+
+
 ## Supported global objects
 
 * `Array`
