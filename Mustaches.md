@@ -14,7 +14,7 @@ Ractive is completely backwards-compatible with Mustache*, but adds two addition
 
 Within this documentation, and within Ractive's code, 'mustache' means two things - a snippet of a template which uses mustache delimiters, such as `{{name}}`, and the object within our [[parallel DOM]] that is responsible for listening to data changes and updating the (real) DOM.
 
-We say that the `{{name}}` mustache has a *[reference](References)* of `name`. When it gets rendered, and we create the object whose job it is to represent `name` in the DOM, we attempt to *resolve the reference*, according to the current *[[context stack]]*. For example if we're in the `user` context, and `user` has a property of `name`, `name` will resolve to a [keypath](Keypaths) of `user.name`.
+We say that the `{{name}}` mustache has a *[reference](References)* of `name`. When it gets rendered, and we create the object whose job it is to represent `name` in the DOM, we attempt to *resolve the reference according to the current context stack*. For example if we're in the `user` context, and `user` has a property of `name`, `name` will resolve to a [keypath](Keypaths) of `user.name`.
 
 As soon as the mustache knows what its keypath is (which may not be at render time, if data has not yet been set), it registers itself as a *[dependant](Dependants)* of the keypath. Then, whenever data changes, Ractive scans the dependency graph to see which mustaches need to update, and notifies them accordingly.
 
