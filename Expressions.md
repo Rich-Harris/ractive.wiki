@@ -44,7 +44,7 @@ These are, of course, JavaScript expressions. Almost any valid JavaScript expres
 * No function literals (i.e. anything that involves the `function` keyword)
 * No regular expression literals (this may change in future!)
 
-Aside from a subset of global objects (e.g. `Math`, `Array`, `parseInt`, `encodeURIComponent` - full list below), any references must be to properties (however deeply nested) of the Ractive instance's data, rather than arbitrary variables. Reference resolution follows the [normal process](Resolutions).
+Aside from a subset of global objects (e.g. `Math`, `Array`, `parseInt`, `encodeURIComponent` - full list below), any references must be to properties (however deeply nested) of the Ractive instance's data, rather than arbitrary variables. Reference resolution follows the [normal process](References).
 
 
 ## Does this use `eval`?
