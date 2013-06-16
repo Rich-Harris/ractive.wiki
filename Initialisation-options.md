@@ -15,8 +15,8 @@ The template to use. If this is a string, it must be valid (if meaningless, unti
 
 ## Optional
 
-### partials  
-`Object`  
+### partials `Object`
+
 a `key: value` hash of partials that are specific to this instance, where `key` is the name of the partial (as referenced within templates as `{{>myPartial}}`), and `value` is either a valid template string or the output of [[Ractive.parse]]. See also [[Ractive.partials]].
 
 ### data  
