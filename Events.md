@@ -1,3 +1,102 @@
 > [Wiki](Home) ▸ [[Glossary]] ▸ [[Events]]
 
-todo... should this be in 'glossary'?
+Like many libraries, Ractive implements the [publish/subscribe](http://addyosmani.com/blog/understanding-the-publishsubscribe-pattern-for-greater-javascript-scalability/) mechanism to allow you to trigger behaviour at certain points.
+
+There are three types of events - standard events, proxy events, and custom events. They all use the same interface - [[ractive.on()]]:
+
+```js
+ractive = new Ractive({
+  el: myContainer,
+  template: myTemplate
+});
+
+ractive.on( 'teardown', function () {
+  alert( 'Bye!' );
+});
+```
+
+In all cases, event handlers will be called with `ractive` as `this`.
+
+## Standard events
+
+Standard events are those emitted by all Ractive instances:
+
+### set
+
+Fired whenever [[ractive.set()]] is called. The handler's arguments will be `( keypath, value )` or `( map )` depending on the arguments to [[ractive.set()]].
+
+### update
+
+Fired whenever [[ractive.update()]] is called, with `( keypath )` as the sole argument (unless no keypath was specified, in which case there are no arguments).
+
+### teardown
+
+Fired whenever [[ractive.teardown()]] is called. No arguments.
+
+
+## Proxy events
+
+Proxy events are a convenient way of handling user interaction. Instead of doing `someElement.addEventListener( eventName, handler )` or `$( someSelector ).on( eventName, handler )`, you can write the name of a *proxy event* right into your template:
+
+```html
+<button proxy-click='activate'>Activate!</button>
+<button proxy-click='deactivate'>Deactivate!</button>
+```
+
+```js
+ractive = new Ractive({
+  el: myContainer,
+  template: myTemplate
+});
+
+ractive.on({
+  activate: function ( event, el ) {
+    // do something
+  },
+  deactivate: function ( event, el ) {
+    // do something
+  }
+});
+```
+
+This way we don't have to bother traversing the DOM or storing references to elements and handlers. We also don't need to worry about removing event handlers when we detach chunks of the DOM - Ractive takes care of it.
+
+Proxy event handlers receive two arguments - the underlying DOM event, and the element to which the handler was bound (because, unlike with standard DOM event handlers where `this` means `event.currentTarget`, `this` means `ractive`).
+
+Because of the way proxy events work, they more or less eliminate the need for event delegation.
+
+Any standard DOM event that an element supports can be used (e.g. `proxy-mouseover='highlight'`, `proxy-touchstart='dragstart'`, `proxy-blur='submit'`, `proxy-error='loadFallbackImage'`, and so on), as can non-standard events defined in [[Ractive.eventDefinitions]] such as `proxy-tap`.
+
+
+## Custom events
+
+You can easily create events of your own with [[ractive.fire()]]. This is most useful in the context of subclasses created with [[Ractive.extend()]].
+
+In this example, we respond to the user clicking on an item by firing a `selected` event with the item data as the first (and only) argument:
+
+```html
+<div class='catalogue'>
+  {{#items:i}}
+    <div proxy-tap='select' data-index='{{i}}'>
+      {{>content}}
+    </div>
+  {{/items}}
+</div>
+```
+
+```js
+var Catalogue = Ractive.extend({
+  template: catalogueTemplate,
+  partials: { content: contentPartial }, // pretend we made one
+  init: function ( options ) {
+    var self = this, items = options.items;
+
+    this.on( 'select', function ( event, el ) {
+      var index = el.getAttribute( 'data-index' );
+      self.fire( 'selected', items[ index ] );
+    });
+  }
+});
+```
+
+    
