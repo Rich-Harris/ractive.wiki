@@ -6,12 +6,12 @@ Create a new Ractive instance using the following options (<b>bold</b> indicates
 ## Required
 
 ### el
-    `HTMLElement` or `String` or jQuery-like collection  
-    the container element to render to, or a jQuery collection or string (see [valid selectors](notes/Valid-selectors.md)).
+`HTMLElement` or `String` or jQuery-like collection  
+The container element to render to, or a jQuery collection or string (see [valid selectors](notes/Valid-selectors.md)).
 
 ### template
-    `String` or (if [[preparsing]]) `Array` or `Object`  
-    the template to use. If this is a string, it must be valid (if meaningless, until rendered) HTML, otherwise this must be the output of [[Ractive.parse]].
+`String` or (if [[preparsing]]) `Array` or `Object`  
+The template to use. If this is a string, it must be valid (if meaningless, until rendered) HTML, otherwise this must be the output of [[Ractive.parse]].
 
 
 ## Optional
