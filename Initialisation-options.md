@@ -16,7 +16,7 @@ ractive = new Ractive({
     The container element to render to, or a jQuery collection or string (see [valid selectors](notes/Valid-selectors.md)).
 
 * **template** *`String` or (if [[preparsing]]) `Array` or `Object`*  
-    The template to use. If this is a string, it must be valid (if meaningless, until rendered) HTML, otherwise this must be the output of [[Ractive.parse]].
+    The template to use. If this is a string, it must be valid (if meaningless, until rendered) HTML, otherwise this must be the output of [[Ractive.parse()]].
 
 
 ## Optional
