@@ -25,10 +25,14 @@ See [[Events]].
 
 ## Static methods
 
-* [[Ractive.extend]]
+* [[Ractive.parse()]]
+* [[Ractive.extend()]]
 ...more to come...
 
 ## Shared properties
 
+* [[Ractive.eventDefinitions]]
+* [[Ractive.easing]]
+* [[Ractive.partials]]
 * [[Ractive.transitions]]
 ...more to come...
