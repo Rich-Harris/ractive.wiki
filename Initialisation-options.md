@@ -21,11 +21,11 @@ ractive = new Ractive({
 
 ## Optional
 
-* **partials** <em>`Object`</em>  
-    a `key: value` hash of partials that are specific to this instance, where `key` is the name of the partial (as referenced within templates as `{{>myPartial}}`), and `value` is either a valid template string or the output of [[Ractive.parse]]. See also [[Ractive.partials]].
-
 * **data** <em>`Object`</em>  
     the data to initialise with
+
+* **partials** <em>`Object`</em>  
+    a `key: value` hash of partials that are specific to this instance, where `key` is the name of the partial (as referenced within templates as `{{>myPartial}}`), and `value` is either a valid template string or the output of [[Ractive.parse]]. See also [[Ractive.partials]].
 
 * **transitions** <em>`Object`</em>  
     a hash of transition functions specific to this instance, referenced within templates using `intro` and `outro` attributes on elements. See also [[Ractive.transitions]]
