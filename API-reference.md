@@ -2,6 +2,8 @@
 
 ### ractive = new Ractive( *options* )
 
+Create a new Ractive instance. See [[Initialisation options]] for a breakdown of the available (and required) options.
+
 Create a new Ractive instance using the following options (<b>bold</b> indicates required options).
     
 * <b>el</b>  
