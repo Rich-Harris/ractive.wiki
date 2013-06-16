@@ -21,31 +21,31 @@ ractive = new Ractive({
 
 ## Optional
 
-* **partials** *`Object`*  
+* **partials** <em>`Object`</em>  
     a `key: value` hash of partials that are specific to this instance, where `key` is the name of the partial (as referenced within templates as `{{>myPartial}}`), and `value` is either a valid template string or the output of [[Ractive.parse]]. See also [[Ractive.partials]].
 
-* **data** *`Object`*  
+* **data** <em>`Object`</em>  
     the data to initialise with
 
-* **transitions** *`Object`*  
+* **transitions** <em>`Object`</em>  
     a hash of transition functions specific to this instance, referenced within templates using `intro` and `outro` attributes on elements. See also [[Ractive.transitions]]
 
-* **complete** *`Function`*  
+* **complete** <em>`Function`</em>  
     a function that will be called when render is complete (i.e. all intro transitions have finished. If there are no intro transitions, this function will be called as soon as the instance is created)
 
-* **bindings** *`Array`*  
+* **bindings** <em>`Array`</em>  
     See [[Bindings]]
 
-* **modifyArrays** *`Boolean`*  
+* **modifyArrays** <em>`Boolean`</em>  
     Defaults to `true`. Whether or not to modify array mutator methods to enable frictionless data binding with lists (see [[array modification]]).
 
-* **twoway** *`Boolean`*  
+* **twoway** <em>`Boolean`</em>  
     Defaults to `true`. Whether or not two-way data binding is enabled (see [[two-way data binding]]).
 
-* **lazy** *`Boolean`*  
+* **lazy** <em>`Boolean`</em>  
     Defaults to `false`. If two-way data binding is enabled, whether to only update data based on text inputs on `change` and `blur` events, rather than any event (such as key events) that may result in new data
 
-* **debug** *`Boolean`*  
+* **debug** <em>`Boolean`</em>  
     Defaults to `false`. Whether to print console messages to help debug applications.
 
 
