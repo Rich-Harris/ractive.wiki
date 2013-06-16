@@ -48,5 +48,10 @@ ractive = new Ractive({
 * **debug** <em>`Boolean`</em>  
     Defaults to `false`. Whether to print console messages to help debug applications.
 
+* **preserveWhitespace** <em>`Boolean`</em>
+    Defaults to `false`. Whether or not to preserve whitespace in templates when parsing. (Whitespace in `<pre>` elements is always preserved.)
+
+* **sanitize** <em>`Boolean` or `Object`</em>
+    Defaults to `false`. If `true`, certain elements will be stripped from templates at parse time - `<applet>`, `<base>`, `<basefont>`, `<body>`, `<frame>`, `<frameset>`, `<head>`, `<html>`, `<isindex>`, `<link>`, `<meta>`, `<noframes>`, `<noscript>`, `<object>`, `<param>`, `<script>`, `<style>` and `<title>` - as will event attributes (e.g. `onclick`). Alternatively, pass in an object with an `elements` property containing an array of blacklisted elements, and an optional `eventAttributes` boolean (`true` means 'disallow event attributes').
 
 TODO... parse options (sanitize etc)
