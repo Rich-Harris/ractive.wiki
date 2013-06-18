@@ -19,6 +19,11 @@ Create a new Ractive instance. See [[Initialisation options]] for a breakdown of
 * [[ractive.unbind()]]
 
 
+## Instance properties
+
+* [[ractive.nodes]]
+
+
 ## Instance events
 
 See [[Events]].
