@@ -56,7 +56,7 @@ observer.cancel();
 ractive.set( 'foo.bar', 4 ); // alerts nothing; the observer was cancelled
 ```
 
-Observers are most useful in the context of [[two-way binding]].
+Observers are most useful in the context of [[two‐way binding]].
 
 
 ## A 'gotcha' to be aware of
