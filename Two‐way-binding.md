@@ -2,7 +2,7 @@
 
 By default, a Ractive instance will update its internal model based on user input, if you have `<input>`, `<textarea>` or `<select>` elements.
 
-If that's unhelpful for your app, you can disable it by passing `twoway: false` as an initialisation option.
+If that's unhelpful for your app, you can disable it by passing `twoway: false` as an [initialisation option](Initialisation-options).
 
 
 ## `<input>` elements
@@ -81,7 +81,55 @@ ractive = new Ractive({
 In the example above, no country will initially be selected. If the user were to select Afghanistan from the list, the value of `selectedCountry` would change to `'AFG'`.
 
 
+## Ambiguous references
+
+A mustache used in a two-way binding context must have an *unambiguous reference*. Consider the following:
+
+```html
+{{#foo}}
+  <input value='{{bar}}'>
+{{/foo}}
+```
+
+```js
+ractive = new Ractive({
+  el: myContainer,
+  template: myTemplate,
+  data: { foo: {} }
+});
+```
+
+Ractive must decide, straight away, what [keypath](Keypaths) to bind the input's `value` attribute to. It will first see if it can [resolve the reference](References) (`'bar'`) given the current context stack (which includes a single context - `'foo'`). It can't, so it is forced to make an assumption - that the `'bar'` reference should resolve to the `'bar'` keypath.
+
+But this might not be what you want - maybe you *did* want it to resolve to `'foo.bar'`.
+
+You have two options - either use a [restricted reference](Mustaches#restricted-references), i.e. `<input value='{{.bar}}'>`, or ensure that `foo` has a `bar` property (even if the initial value is `undefined`).
+
+
+## Focused elements
+
+Ractive will not update a focused element when the underlying data changes (i.e. the change wasn't user-initiated), as this can be deeply confusing for the user.
+
 ## Lazy updates
+
+Under the hood, Ractive binds to various events to ensure that the model is updated instantly - in addition to `change` and `blur`, it binds to keyboard events. In some situations, that's not what you want - if you want to only bind to `change` and `blur`, pass in `lazy: true` as an [initialisation option](Initialisation-options).
 
 ## Observing changes
 
+To use user input elsewhere in your app, you'll need to observe it using [[ractive.observe()]]:
+
+```html
+<input placeholder='Type your name' value='{{user.name}}'>
+```
+
+```js
+ractive = new Ractive({
+  el: myContainer,
+  template: myTemplate
+});
+
+ractive.observe( 'user.name', function ( newValue ) {
+  app.user.name = newValue;
+  triggerSomeBehaviour();
+});
+```
