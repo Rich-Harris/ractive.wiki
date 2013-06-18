@@ -7,7 +7,7 @@
 
 Other templating languages borrow liberally from Mustache. [Handlebars](handlebarsjs.com) has a mustache-like syntax, as does [Angular](angularjs.org).
 
-Ractive is completely backwards-compatible with Mustache*, but adds two additional features (index references and expressions) which are detailed below.
+Ractive is completely backwards-compatible with Mustache*, but adds three additional features (index references, restricted references, and expressions) which are detailed below.
 
 
 ## What are mustaches?
@@ -23,7 +23,7 @@ As well as simple *interpolators* like `{{name}}`, the other mustaches types - s
 
 ## Extensions
 
-Ractive implements two key additional features that are not in the Mustache specification.
+Ractive implements three key additional features that are not in the Mustache specification. All three extensions apply similarly to references in [[expressions]].
 
 
 ### Index references
@@ -46,6 +46,28 @@ If you then set `items` to `[{content: 'zero'}, {content: 'one'}, {content: 'two
 ```
 
 This is particularly useful when you need to respond to user interaction. For example you could add a `data-index='{{i}}'` attribute, then easily find which item a user clicked on.
+
+
+### Restricted references
+
+Normally, references are resolved according to a specific algorithm, which involves *moving up the context stack* until a property matching the reference is found. In the vast majority of cases this is exactly what you want, but occasionally (for example when dealing with recursive partials) it is useful to be able to specify that a property must exist *in the current context*.
+
+To restrict a reference to the current context, prefix it with a `.`, e.g. `{{#.bar}}`:
+
+```html
+{{#foo}}
+  {{#bar}}This section will render, because it will resolve to 'bar'{{/bar}}
+  {{#.bar}}This section will NOT render, because it resolves to 'foo.bar'{{/.bar}}
+{{/foo}}
+```
+
+```js
+ractive = new Ractive({
+  el: myContainer,
+  template: myTemplate,
+  data: { bar: true, foo: {} }
+});
+```
 
 
 ### Expressions
