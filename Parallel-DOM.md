@@ -13,6 +13,6 @@ You can inspect the parallel DOM to understand what's going on under the hood, i
 
 Elements may also have attributes, which have a different kind of fragment (a *text fragment* as opposed to a *DOM fragment*), containing text and mustaches.
 
-Each item has a `descriptor`, which is something like DNA. This comes straight from the [parsed template](Ractive.parse).
+Each item has a `descriptor`, which is something like DNA. This comes straight from the [parsed template](Ractive.parse()).
 
 This is the briefest of overviews - if you want to gain a deeper understanding of what's going on under the hood, [use the source](https://github.com/Rich-Harris/Ractive/tree/master/src).
