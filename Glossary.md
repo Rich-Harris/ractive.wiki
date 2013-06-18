@@ -13,6 +13,7 @@ That said, if you're curious about some of the inner workings of Ractive, and wa
 * [[Observers]]
 * [[Two‐way binding]]
 * [[Templates]]
+* [[Inline partials]]
 * [[Parsing]]
 
 ...more to come...
