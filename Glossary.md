@@ -11,6 +11,7 @@ That said, if you're curious about some of the inner workings of Ractive, and wa
 * [[Dependants]]
 * [[Expressions]]
 * [[Observers]]
+* [[Transitions]]
 * [[Two‐way binding]]
 * [[Templates]]
 * [[Inline partials]]
