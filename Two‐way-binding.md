@@ -68,10 +68,10 @@ ractive = new Ractive({
   template: myTemplate,
   data: {
     countries: [
-      { id: 'AFG', name: 'Afghanistan },
+      { id: 'AFG', name: 'Afghanistan' },
       { id: 'ALB', name: 'Albania' },
       { id: 'DZA', name: 'Algeria' },
-      { id: 'ASM', name: 'American Samoa }
+      { id: 'ASM', name: 'American Samoa' }
       // and so on...
     ]
   }
