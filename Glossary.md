@@ -11,6 +11,7 @@ That said, if you're curious about some of the inner workings of Ractive, and wa
 * [[Dependants]]
 * [[Expressions]]
 * [[Observers]]
+* [[Two‐way-binding]]
 * [[Templates]]
 * [[Parsing]]
 
