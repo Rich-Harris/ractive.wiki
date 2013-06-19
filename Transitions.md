@@ -66,9 +66,26 @@ Ractive.transitions.myStaggeredTransition = function ( el, complete, params, inf
 });
 ```
 
+If you want to know the total number of transitions triggered in a cycle (for example to reverse the stagger order, or ensure that all transitions take place over a set time period), the easiest way is to use `setTimeout` with a delay of `0` - by the time the timeout executes, `info.i` will have reached the total:
+
+```js
+Ractive.transitions.myReversedStaggeredTransition = function ( el, complete, params, info, isIntro ) {
+  var i = info.i;
+
+  // do any setup work, e.g. transforming or hiding the element
+
+  setTimeout( function () {
+    var total = info.i, delay = ( total - i ) * 20;
+
+    setTimeout( function () {
+      // do transition here, then call `complete`
+    }, delay );
+  }, 0 );
+});
+```
+
 ### isIntro
 
 Self-explanatory. Often allows you to use the same function for intros and outros - you just have to e.g. reverse the transition direction.
-
 
 
