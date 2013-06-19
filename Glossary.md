@@ -16,6 +16,5 @@ That said, if you're curious about some of the inner workings of Ractive, and wa
 * [[Templates]]
 * [[Partials]]
 * [[Array modification]]
-* [[Parsing]]
 
 ...more to come...
