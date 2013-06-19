@@ -15,6 +15,7 @@ That said, if you're curious about some of the inner workings of Ractive, and wa
 * [[Two‐way binding]]
 * [[Templates]]
 * [[Inline partials]]
+* [[Array modification]]
 * [[Parsing]]
 
 ...more to come...
