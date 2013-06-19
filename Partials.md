@@ -14,7 +14,7 @@ A partial is a template snippet which can be inserted into templates, or indeed 
 ```html
 <!-- the partial -->
 <figure class='thumbnail'>
-  <img src='assets/thumbnails/{{id}}.jpg>
+  <img src='assets/thumbnails/{{id}}.jpg'>
   <figcaption>{{description}}</figcaption>
 </figure>
 ```
