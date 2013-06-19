@@ -56,7 +56,7 @@ This method is particularly convenient if you don't want to load templates via A
 ```html
 <script id='thumbnail' type='text/ractive'>
   <figure class='thumbnail'>
-    <img src='assets/thumbnails/{{id}}.jpg>
+    <img src='assets/thumbnails/{{id}}.jpg'>
     <figcaption>{{description}}</figcaption>
   </figure>
 </script>
@@ -80,7 +80,7 @@ It is also possible to embed partials within templates. Suppose you have a singl
 
 <!-- {{>thumbnail}} -->
 <figure class='thumbnail'>
-  <img src='assets/thumbnails/{{id}}.jpg>
+  <img src='assets/thumbnails/{{id}}.jpg'>
   <figcaption>{{description}}</figcaption>
 </figure>
 <!-- {{/thumbnail}} -->
