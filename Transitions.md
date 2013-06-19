@@ -6,14 +6,14 @@ Transitions allow you to control how elements are first rendered and how they ar
 <div intro='fadeIn'>This element will fade in gradually when it renders</div>
 ```
 
-This works because (or rather, if) Ractive is able to find a `fadeIn` function on either [[ractive.transitions]] (i.e. instance-specific transitions) or [[Ractive.transitions]] (i.e. globally-available transitions).
+This works because (or rather, if) Ractive is able to find a `fadeIn` function on either [ractive.transitions](ractive.transitions %28instance%29) (i.e. instance-specific transitions) or [Ractive.transitions](Ractive.transitions %28global%29) (i.e. globally-available transitions).
 
-A handful of [default transitions](Ractive.transitions) are included, but it's easy to add your own.
+A handful of [default transitions](Ractive.transitions %28global%29) are included, but it's easy to add your own.
 
 
 ## The transition API
 
-Transition functions should look like this (for this example, we're making the transition globally available by adding it to [[Ractive.transitions]]:
+Transition functions should look like this (for this example, we're making the transition globally available by adding it to [Ractive.transitions](Ractive.transitions %28global%29):
 
 ```js
 Ractive.transitions.myTransition = function ( el, complete, params, info, isIntro ) {
@@ -87,5 +87,4 @@ Ractive.transitions.myReversedStaggeredTransition = function ( el, complete, par
 ### isIntro
 
 Self-explanatory. Often allows you to use the same function for intros and outros - you just have to e.g. reverse the transition direction.
-
 
