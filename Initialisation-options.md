@@ -45,6 +45,9 @@ ractive = new Ractive({
 * **lazy** <em>`Boolean`</em>  
     Defaults to `false`. If two-way data binding is enabled, whether to only update data based on text inputs on `change` and `blur` events, rather than any event (such as key events) that may result in new data
 
+* **append** <em>`Boolean`</em>  
+    Defaults to `false`. Whether to append the Ractive to `el`, or to overwrite the contents of `el`.
+
 * **debug** <em>`Boolean`</em>  
     Defaults to `false`. Whether to print console messages to help debug applications.
 
