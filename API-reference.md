@@ -22,7 +22,7 @@ Create a new Ractive instance. See [[Initialisation options]] for a breakdown of
 ## Instance properties
 
 * [[ractive.nodes]]
-* [[ractive.transitions]]
+* [ractive.transitions](ractive.transitions %28instance%29)
 
 
 ## Instance events
