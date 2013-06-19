@@ -15,7 +15,7 @@ Future versions of Ractive may include more event definitions 'out of the box' -
 
 ## The event definition API
 
-When Ractive sees a `proxy-[eventName]` directive, it first looks in `Ractive.eventDefinitions]` for an `[eventName]` property, and if it finds one it *applies the definition*. (If not, it assumes that `[eventName]` refers to a native DOM event.)
+When Ractive sees a `proxy-[eventName]` directive, it first looks in `Ractive.eventDefinitions` for an `[eventName]` property, and if it finds one it *applies the definition*. (If not, it assumes that `[eventName]` refers to a native DOM event.)
 
 Event definitions receive two arguments - `el`, and `fire`. `el` is the element to which the definition is being applied, and `fire` is the function that must be called when the event has taken place.
 
