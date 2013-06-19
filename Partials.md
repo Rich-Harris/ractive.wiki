@@ -178,7 +178,7 @@ ractive = new Ractive({
 });
 ```
 
-Or you might make it possible to extend a subclass without overriding its template:
+Or you might make it possible to [extend](Ractive.extend%28%29) a subclass without overriding its template:
 
 ```html
 <div class='modal-background'>
@@ -218,7 +218,7 @@ Modal = Ractive.extend({
 helloModal = new Modal({
   el: document.body,
   partials: {
-    modalContent: '<p>Hello!</p><a class='modal-button' proxy-tap='close'>Close</a>'
+    modalContent: '<p>Hello!</p><a class="modal-button" proxy-tap="close">Close</a>'
   }
 });
 
