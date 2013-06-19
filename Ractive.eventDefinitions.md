@@ -42,7 +42,9 @@ Ractive.eventDefinitions.menu = function ( el, fire ) {
   // intercept contextmenu events and suppress them
   contextmenuHandler = function ( event ) {
     event.preventDefault();
-    fire( el, event );
+
+    // we'll pass along some coordinates. This will make more sense below
+    fire( el, event, event.clientX, event.clientY );
   };
 
   el.addEventListener( 'contextmenu', contextmenuHandler );
@@ -67,7 +69,9 @@ Ractive.eventDefinitions.menu = function ( el, fire ) {
 
     // after the specified delay, fire the event...
     timeout = setTimeout( function () {
-      fire( el ); // there is no underlying event we could meaningfully pass on
+      // there is no underlying event we could meaningfully pass on. but
+      // we can pass along some coordinates
+      fire( el, null, startX, startY );
       cancel();
     }, longpressDuration );
 
@@ -126,4 +130,21 @@ Ractive.eventDefinitions.menu = function ( el, fire ) {
     }
   };
 };
+```
+
+You can now use the `menu` event in Ractive instances:
+
+```html
+<div proxy-menu='showMenu'>This element has its own context menu</div>
+```
+
+```js
+ractive = new Ractive({
+  el: myContainer,
+  template: myTemplate
+});
+
+ractive.on( 'showMenu', function ( el, event, x, y ) {
+  // show menu at client coordinates x, y
+});
 ```
