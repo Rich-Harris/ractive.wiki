@@ -8,7 +8,7 @@ Transitions allow you to control how elements are first rendered and how they ar
 
 This works because (or rather, if) Ractive is able to find a `fadeIn` function on either [[ractive.transitions]] (i.e. instance-specific transitions) or [[Ractive.transitions]] (i.e. globally-available transitions).
 
-A handful of default transitions are included, but it's easy to add your own.
+A handful of [default transitions](Ractive.transitions) are included, but it's easy to add your own.
 
 
 ## The transition API
