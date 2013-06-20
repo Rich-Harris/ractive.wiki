@@ -29,11 +29,19 @@ Here's a simple example - we'll create a `Modal` subclass which has a default te
   box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
   margin: 0 auto;
   display: inline-block;
-  text-align: left;
   max-width: 100%;
   max-height: 100%;
   overflow-y: auto;
   -moz-box-sizing: border-box; box-sizing: border-box;
+}
+
+.modal-button {
+  text-align: center;
+  background-color: rgb(70,70,180);
+  color: white;
+  padding: 0.5em 1em;
+  display: inline-block;
+  cursor: pointer;
 }
 ```
 
