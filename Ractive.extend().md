@@ -47,6 +47,7 @@ Here's a simple example - we'll create a `Modal` subclass which has a default te
 </div>
 ```
 
+```js
 // Create our Modal subclass
 Modal = Ractive.extend({
   // by default, the modal should sit atop the <body>...
