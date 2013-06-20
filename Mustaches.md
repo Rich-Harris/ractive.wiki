@@ -23,7 +23,7 @@ As well as simple *interpolators* like `{{name}}`, the other mustaches types - s
 
 ## Extensions
 
-Ractive implements three key additional features that are not in the Mustache specification. All three extensions apply similarly to references in [[expressions]].
+Ractive implements three key additional features that are not in the Mustache specification.
 
 
 ### Index references
