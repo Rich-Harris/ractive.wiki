@@ -3,9 +3,9 @@
 
 ## What is Mustache?
 
-[Mustache](mustache.github.com) is one of the most popular templating languages. It's a very lightweight, readable syntax with a comprehensive specification - which means that implementations (such as Ractive) can test that they're doing things correctly.
+[Mustache](http://mustache.github.com) is one of the most popular templating languages. It's a very lightweight, readable syntax with a comprehensive specification - which means that implementations (such as Ractive) can test that they're doing things correctly.
 
-Other templating languages borrow liberally from Mustache. [Handlebars](handlebarsjs.com) has a mustache-like syntax, as does [Angular](angularjs.org).
+Other templating languages borrow liberally from Mustache. [Handlebars](http://handlebarsjs.com) has a mustache-like syntax, as does [Angular](http://angularjs.org).
 
 Ractive is completely backwards-compatible with Mustache*, but adds three additional features (index references, restricted references, and expressions) which are detailed below.
 
