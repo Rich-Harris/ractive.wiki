@@ -1,0 +1,3 @@
+> [Wiki](Home) ▸ [[API reference]] ▸ [Ractive.partials](Ractive.partials %28global%29)
+
+...
