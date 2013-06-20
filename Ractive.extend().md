@@ -38,7 +38,7 @@ Here's a simple example - we'll create a `Modal` subclass which has a default te
 ```
 
 ```html
-<div class='modal-background'>
+<div class='modal-background' proxy-tap='close' intro='fadeIn' outro='fadeOut'>
   <div class='modal-outer'>
     <div class='modal'>
       {{>modalContent}}
@@ -70,12 +70,17 @@ Modal = Ractive.extend({
     this.outer = this.el.querySelector( '.modal-outer' );
     this.modal = this.el.querySelector( '.modal' );
 
-    resizeHandler = function () {
-      self.center();
-    };
+    // if the user taps on the background, close the modal
+    this.on( 'close', function ( el, event ) {
+      if ( !this.modal.contains( event.target ) ) {
+        this.teardown();
+      }
+    });
 
     // when the window resizes, keep the modal horizontally and vertically centred
-    window.addEventListener( 'resize', resizeHandler );
+    window.addEventListener( 'resize', resizeHandler = function () {
+      self.center();
+    });
 
     // clean up after ourselves later
     this.on( 'teardown', function () {
@@ -85,6 +90,7 @@ Modal = Ractive.extend({
     // manually call this.center() the first time
     this.center();
   },
+
   center: function () {
     var outerHeight, modalHeight, verticalSpace;    
 
@@ -102,11 +108,33 @@ Modal = Ractive.extend({
 // We can now instantiate our modal
 basicModal = new Modal({
   partials: {
-    modalContent: '<p>Hello!</p><a class="modal-button" proxy-tap="close">Close</a>'
+    modalContent: '<p>This is some important content!</p><a class="modal-button" proxy-tap="okay">Okay</a>'
   }
 });
 
-basicModal.on( 'close', function () {
+basicModal.on( 'okay', function () {
   this.teardown();
 });
+```
+
+Subclasses can themselves be extended. Lets say we wanted to be able to create lots of modals similar to this one:
+
+```js
+BasicModal = Modal.extend({
+  partials: {
+    modalContent: '<p>This is some important content!</p><a class="modal-button" proxy-tap="okay">Okay</a>'
+  },
+
+  init: function ( options ) {
+    // wherever we overwrite methods, such as `init`, we can call the
+    // overwritten method as `this._super`
+    this._super( options );
+
+    this.on( 'okay', function () {
+      this.teardown();
+    });
+  }
+});
+
+basicModal = new BasicModal();
 ```
