@@ -1,0 +1,111 @@
+> [Wiki](Home) ▸ [[API reference]] ▸ [[Ractive.extend()]]
+
+Ractive is more than a library; it is a platform. It makes it easier to create reusable, but specialised, blocks of functionality such as to-do lists, slideshows, bar charts, text editors, and so on.
+
+Though it's technically incorrect, we'll refer to these as *subclasses* of the Ractive *base class*. In order to create them, we use `Ractive.extend()`.
+
+Here's a simple example - we'll create a `Modal` subclass which has a default template, and which always stays centred on the page:
+
+```css
+.modal-background {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  padding: 0.5em;
+  text-align: center;
+  -moz-box-sizing: border-box; box-sizing: border-box;
+}
+
+.modal-outer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.modal {
+  position: relative;
+  background-color: white;
+  padding: 2em;
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+  margin: 0 auto;
+  display: inline-block;
+  text-align: left;
+  max-width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  -moz-box-sizing: border-box; box-sizing: border-box;
+}
+```
+
+```html
+<div class='modal-background'>
+  <div class='modal-outer'>
+    <div class='modal'>
+      {{>modalContent}}
+    </div>
+  </div>
+</div>
+```
+
+// Create our Modal subclass
+Modal = Ractive.extend({
+  // by default, the modal should sit atop the <body>...
+  el: document.body,
+
+  // ...but it should append to it rather than overwriting its contents
+  append: true,
+
+  // all Modal instances will share a template (though you can override it
+  // on a per-instance basis, if you really want to)
+  template: modalTemplate,
+
+  // the init function will be called as soon as the instance has
+  // finished rendering
+  init: function () {
+    var self = this, resizeHandler;
+
+    // store references to the background, and to the modal itself
+    // we'll assume we're in a modern browser and use querySelector
+    this.outer = this.el.querySelector( '.modal-outer' );
+    this.modal = this.el.querySelector( '.modal' );
+
+    resizeHandler = function () {
+      self.center();
+    };
+
+    // when the window resizes, keep the modal horizontally and vertically centred
+    window.addEventListener( 'resize', resizeHandler );
+
+    // clean up after ourselves later
+    this.on( 'teardown', function () {
+      window.removeEventListener( 'resize', resizeHandler );
+    });
+
+    // manually call this.center() the first time
+    this.center();
+  },
+  center: function () {
+    var outerHeight, modalHeight, verticalSpace;    
+
+    // horizontal centring is taken care of by CSS, but we need to
+    // vertically centre
+    outerHeight = this.background.clientHeight;
+    modalHeight = this.modal.clientHeight;
+
+    verticalSpace = ( backgroundHeight - modalHeight ) / 2;
+
+    this.modal.style.top = verticalSpace + 'px';
+  }
+});
+
+// We can now instantiate our modal
+basicModal = new Modal({
+  partials: {
+    modalContent: '<p>Hello!</p><a class="modal-button" proxy-tap="close">Close</a>'
+  }
+});
+
+basicModal.on( 'close', function () {
+  this.teardown();
+});
+```
