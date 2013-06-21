@@ -39,3 +39,14 @@ Returns an `Object` with a `stop` method, which cancels the animation.
     * complete
         `Function`
         A function to be called when the animation completes, with the same argument signature as `step` (i.e. `t` is `1`, and `value` is the destination value)
+
+
+### ractive.animate( map[, options] )
+
+* **map**  
+    `Object`  
+    A map of `keypath: value` pairs
+
+* options  
+    `Object`  
+    As above.
