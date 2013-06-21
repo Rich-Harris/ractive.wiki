@@ -24,7 +24,7 @@ Returns `ractive`
 
 * **map**  
     `Object`  
-    A hash of `keypath: value` pairs, as above
+    A map of `keypath: value` pairs, as above
 
 * complete  
     `Function`  
