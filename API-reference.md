@@ -17,6 +17,7 @@ Create a new Ractive instance. See [[Initialisation options]] for a breakdown of
 * [[ractive.fire()]]
 * [[ractive.bind()]]
 * [[ractive.unbind()]]
+* [[ractive.renderHTML()]]
 
 
 ## Instance properties
