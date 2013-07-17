@@ -38,7 +38,7 @@ Then, add a container element to render a Ractive to:
 </body>
 ```
 
-There are a number of different ways to load templates. For now, the easiest way is to use another script tag. Because we're specifying a type other than `text/javascript`, it won't be parsed:
+There are a number of different ways to load templates. For now, the easiest way is to use another script tag. Because we're specifying a type other than `text/javascript`, it won't be executed:
 
 ```html
 <body>
