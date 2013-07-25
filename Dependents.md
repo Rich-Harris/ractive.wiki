@@ -1,18 +1,18 @@
-> [Wiki](Home) ▸ [[Glossary]] ▸ [[Dependants]]
+> [Wiki](Home) ▸ [[Glossary]] ▸ [[Dependents]]
 
 Ractive maintains a *dependency graph* in order to do the minimum amount of work necessary to keep the DOM up-to-date.
 
-If you inspect a Ractive instance in your console, you'll see a property called `_deps`. This is where all dependants are listed, indexed by their dependency.
+If you inspect a Ractive instance in your console, you'll see a property called `_deps`. This is where all dependents are listed, indexed by their dependency.
 
-There is also a concept of 'priority', which exists to save us some work. If, for example, a section needs to be removed (perhaps it's a conditional section, and the condition just went from truthy to falsy), there is no point in updating all its children, so we make sure that we teardown the section first. As part of that teardown process, the children - which all have lower priority - unregister themselves as dependants before they get a chance to update.
+There is also a concept of 'priority', which exists to save us some work. If, for example, a section needs to be removed (perhaps it's a conditional section, and the condition just went from truthy to falsy), there is no point in updating all its children, so we make sure that we teardown the section first. As part of that teardown process, the children - which all have lower priority - unregister themselves as dependents before they get a chance to update.
 
 ## Indirect dependencies
 
 If you have a mustache which depends on `foo.bar`, and `foo` changes, it's quite possible that the mustache needs to re-render. We say that the mustache has an *indirect dependency* on `foo`, or that it has a *direct dependency on a downstream keypath* of `foo`.
 
-This relationship is expressed through the `_depsMap` property of a Ractive instance - whenever `foo` changes, as well as dealing with direct `foo` dependants we check the map for those indirect dependants.
+This relationship is expressed through the `_depsMap` property of a Ractive instance - whenever `foo` changes, as well as dealing with direct `foo` dependents we check the map for those indirect dependents.
 
-In the case of [[expressions]] and [[observers]], we also need to consider dependants of *upstream keypaths*. For example, suppose we have a section based on a sorted array - if we modify one of the members of the array, we need to see if the sort order has changed or not as a result:
+In the case of [[expressions]] and [[observers]], we also need to consider dependents of *upstream keypaths*. For example, suppose we have a section based on a sorted array - if we modify one of the members of the array, we need to see if the sort order has changed or not as a result:
 
 ```html
 {{#( sort( list, 'name' ) )}}
@@ -41,7 +41,7 @@ ractive.set( 'list[0].name', 'Zebediah' );
 // updates to Alice, Charles, Zebediah
 ```
 
-In the example, setting `list[0].name` causes dependants of `list` to be updated.
+In the example, setting `list[0].name` causes dependents of `list` to be updated.
 
 As well as expressions, [[observers]] respond to both upstream and downstream changes.
 
