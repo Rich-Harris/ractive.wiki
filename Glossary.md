@@ -8,7 +8,7 @@ That said, if you're curious about some of the inner workings of Ractive, and wa
 * [[References]]
 * [[Keypaths]]
 * [[Parallel DOM]]
-* [[Dependants]]
+* [[Dependents]]
 * [[Expressions]]
 * [[Observers]]
 * [[Transitions]]
