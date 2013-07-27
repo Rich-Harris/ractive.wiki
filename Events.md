@@ -75,7 +75,7 @@ Because of the way proxy events work, they more or less eliminate the need for e
 
 Any standard DOM event that an element supports can be used (e.g. `proxy-mouseover='highlight'`, `proxy-touchstart='dragstart'`, `proxy-blur='submit'`, `proxy-error='loadFallbackImage'`, and so on), as can non-standard events defined in [[Ractive.eventDefinitions]] such as `proxy-tap`.
 
-*TODO - chained proxy events*
+*TODO - chained proxy events, additional arguments in custom event definitions*
 
 ## Custom events
 
