@@ -50,10 +50,10 @@ ractive = new Ractive({
 });
 
 ractive.on({
-  activate: function ( event, el ) {
+  activate: function ( event ) {
     // do something
   },
-  deactivate: function ( event, el ) {
+  deactivate: function ( event ) {
     // do something
   }
 });
@@ -61,12 +61,21 @@ ractive.on({
 
 This way we don't have to bother traversing the DOM or storing references to elements and handlers. We also don't need to worry about removing event handlers when we detach chunks of the DOM - Ractive takes care of it.
 
-Proxy event handlers receive two arguments - the underlying DOM event, and the element to which the handler was bound (because, unlike with standard DOM event handlers where `this` means `event.currentTarget`, `this` means `ractive`).
+Proxy event handlers receive an `event` argument. This isn't the same as the `event` argument you'd receive in a traditional handler (i.e. bound with `node.addEventListener` or `$(node).on()` etc), but an object with five properties:
+
+* `node` - the relevant element
+* `original` - the underlying DOM event (useful for `event.original.preventDefault()` etc)
+* `keypath` - the keypath of the current context
+* `context` - the value of `ractive.get( event.keypath )`
+* `index` - a map of index references
+
+*TODO - explain what the hell the last three of those things meant... In the meantime folks, do a `console.log( event )` inside your handlers and all will be revealed!*
 
 Because of the way proxy events work, they more or less eliminate the need for event delegation.
 
 Any standard DOM event that an element supports can be used (e.g. `proxy-mouseover='highlight'`, `proxy-touchstart='dragstart'`, `proxy-blur='submit'`, `proxy-error='loadFallbackImage'`, and so on), as can non-standard events defined in [[Ractive.eventDefinitions]] such as `proxy-tap`.
 
+*TODO - chained proxy events*
 
 ## Custom events
 
