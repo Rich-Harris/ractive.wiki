@@ -17,13 +17,15 @@ Future versions of Ractive may include more event definitions 'out of the box' -
 
 When Ractive sees a `proxy-[eventName]` directive, it first looks in `Ractive.eventDefinitions` for an `[eventName]` property, and if it finds one it *applies the definition*. (If not, it assumes that `[eventName]` refers to a native DOM event.)
 
-Event definitions receive two arguments - `el`, and `fire`. `el` is the element to which the definition is being applied, and `fire` is the function that must be called when the event has taken place.
+Event definitions receive two arguments - `node`, and `fire`. `node` is the element to which the definition is being applied, and `fire` is the function that must be called when the event has taken place.
 
 ### `fire` when ready
 
-The `fire` function's arguments will be passed on to proxy event handlers. To keep consistency with 'native' proxy events, the first argument should be `el` (that's right, you pass the reference back - this allows us to reuse handlers with many different elements, without penalty), and if applicable the second argument should be an underlying DOM event.
+The `fire` function takes a single argument which is the `event` object received by handlers. It will be augmented with `context`, `keypath` and `index` properties (TODO: explain these).
 
-You can add as many other arguments as you like, however (swipe start position, long press duration, whether the user is currently standing on their head, whatever you like).
+To be consistent with 'native' proxy events, the `event` object must have a `node` property (that's right, you pass the reference back - this allows us to reuse handlers with many different elements, without penalty), and if applicable an `original` property which should be an underlying DOM event.
+
+You can add as many other properties as you like, however (swipe start position, long press duration, whether the user is currently standing on their head, whatever you like).
 
 ### The event definition return value
 
@@ -36,7 +38,7 @@ All this will make more sense with an example. Let's define a `menu` event, whic
 If the user is using a mouse, we want to intercept the `contextmenu` event (which is generally fired on right-click). On touch devices, we'll use a long press to signal that the user wants to open the menu, as that is a common interaction within apps.
 
 ```js
-Ractive.eventDefinitions.menu = function ( el, fire ) {
+Ractive.eventDefinitions.menu = function ( node, fire ) {
   var longpressDuration = 500, threshold = 5, contextmenuHandler, touchstartHandler;
 
   // intercept contextmenu events and suppress them
@@ -44,10 +46,15 @@ Ractive.eventDefinitions.menu = function ( el, fire ) {
     event.preventDefault();
 
     // we'll pass along some coordinates. This will make more sense below
-    fire( el, event, event.clientX, event.clientY );
+    fire({
+      node: node,
+      original: event,
+      x: event.clientX,
+      y: event.clientY
+    });
   };
 
-  el.addEventListener( 'contextmenu', contextmenuHandler );
+  node.addEventListener( 'contextmenu', contextmenuHandler );
 
   // that was easy! but touch is a little more complicated
   touchstartHandler = function ( event ) {
@@ -71,7 +78,11 @@ Ractive.eventDefinitions.menu = function ( el, fire ) {
     timeout = setTimeout( function () {
       // there is no underlying event we could meaningfully pass on. but
       // we can pass along some coordinates
-      fire( el, null, startX, startY );
+      fire({
+        node: node,
+        x: startX,
+        y: startY
+      });
       cancel();
     }, longpressDuration );
 
@@ -119,14 +130,14 @@ Ractive.eventDefinitions.menu = function ( el, fire ) {
     window.addEventListener( 'touchcancel', cancel );
   };
 
-  el.addEventListener( 'touchstart', touchstartHandler );
+  node.addEventListener( 'touchstart', touchstartHandler );
 
   // return an object with a teardown method, so we can unbind everything when the
   // element is removed from the DOM
   return {
     teardown: function () {
-      el.removeEventListener( 'contexmenu', contextmenuHandler );
-      el.removeEventListener( 'touchstart', touchstartHandler );
+      node.removeEventListener( 'contexmenu', contextmenuHandler );
+      node.removeEventListener( 'touchstart', touchstartHandler );
     }
   };
 };
@@ -144,7 +155,7 @@ ractive = new Ractive({
   template: myTemplate
 });
 
-ractive.on( 'showMenu', function ( el, event, x, y ) {
-  // show menu at client coordinates x, y
+ractive.on( 'showMenu', function ( event ) {
+  // show menu at client coordinates event.x, event.y
 });
 ```
