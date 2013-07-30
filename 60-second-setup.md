@@ -1,4 +1,4 @@
-> [Wiki](Home) ▸ [[60 second setup]]123
+> [Wiki](Home) ▸ [[60 second setup]]
 
 Create a folder with a blank `index.html` page:
 
