@@ -8,4 +8,4 @@ Normally, you achieve this by passing a *callback*, e.g. `ractive.set( 'foo', ba
 
 Because of these situations, in recent years '[promises](http://promises-aplus.github.io/promises-spec/)' (and deferreds, which are similar) have become increasingly popular. Ractive.js doesn't support promises 'out of the box' because there are so many different implementations, but it's easy to make it work with your promise library of choice.
 
-Visit the [Ractive-promisify repo](https://github.com/Rich-Harris/Ractive-promisify) to get started.
+Visit the [Ractive-promisify repo](https://github.com/Rich-Harris/Ractive-promisify) and check out the [examples](http://www.rich-harris.co.uk/Ractive-promisify) to get started.
