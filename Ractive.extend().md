@@ -75,8 +75,8 @@ Modal = Ractive.extend({
 
     // store references to the background, and to the modal itself
     // we'll assume we're in a modern browser and use querySelector
-    this.outer = this.el.querySelector( '.modal-outer' );
-    this.modal = this.el.querySelector( '.modal' );
+    this.outer = this.find( '.modal-outer' );
+    this.modal = this.find( '.modal' );
 
     // if the user taps on the background, close the modal
     this.on( 'close', function ( el, event ) {
@@ -88,12 +88,12 @@ Modal = Ractive.extend({
     // when the window resizes, keep the modal horizontally and vertically centred
     window.addEventListener( 'resize', resizeHandler = function () {
       self.center();
-    });
+    }, false );
 
     // clean up after ourselves later
     this.on( 'teardown', function () {
       window.removeEventListener( 'resize', resizeHandler );
-    });
+    }, false );
 
     // manually call this.center() the first time
     this.center();
