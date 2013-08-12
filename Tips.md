@@ -1,4 +1,7 @@
 > [Wiki](Home) ▸ [[Tips]]
 
-* [[Using Ractive with RequireJS]]
-* [[Using Ractive with promises and deferreds]]
+Using Ractive with...
+
+* [...RequireJS](Using-Ractive-with-RequireJS)
+* [...Browserify](Using-Ractive-with-Browserify)
+* [...promises and deferreds](Using-Ractive-with-promises-and-deferreds)
