@@ -18,7 +18,7 @@ ractive = new Ractive({
 * **template** *`String` or (if [[preparsing]]) `Array` or `Object`*  
     The template to use. If this is a string, it must be valid (if meaningless, until rendered) HTML, otherwise this must be the output of [[Ractive.parse()]].
 
-    Alternatively, you can pass a string like `#myTemplateId` - in this case, Ractive will use the contents of an element whose ID is `myTemplateId`. See the [[60 second setup]] for an example of this.
+    Alternatively, you can pass a string like `#myTemplate` - in this case, Ractive will use the contents of an element whose ID is `myTemplate`. See the [[60 second setup]] for an example of this.
 
 
 ## Optional
