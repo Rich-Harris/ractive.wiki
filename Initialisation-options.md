@@ -13,7 +13,7 @@ ractive = new Ractive({
 ## Required
 
 * **el** *`HTMLElement` or `String` or jQuery-like collection*  
-    The container element to render to, or a jQuery collection or string (see [valid selectors](notes/Valid-selectors.md)).
+    The container element to render to, or a jQuery collection or string (see [valid selectors](Valid-selectors.md)).
 
 * **template** *`String` or (if [[preparsing]]) `Array` or `Object`*  
     The template to use. If this is a string, it must be valid (if meaningless, until rendered) HTML, otherwise this must be the output of [[Ractive.parse()]].
