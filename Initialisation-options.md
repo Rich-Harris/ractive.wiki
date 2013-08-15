@@ -13,10 +13,12 @@ ractive = new Ractive({
 ## Required
 
 * **el** *`HTMLElement` or `String` or jQuery-like collection*  
-    The container element to render to, or a jQuery collection or string (see [valid selectors](Valid-selectors.md)).
+    The container element to render to, or a jQuery collection or string (see [[valid selectors]]).
 
 * **template** *`String` or (if [[preparsing]]) `Array` or `Object`*  
     The template to use. If this is a string, it must be valid (if meaningless, until rendered) HTML, otherwise this must be the output of [[Ractive.parse()]].
+
+    Alternatively, you can pass a string like `#myTemplateId` - in this case, Ractive will use the contents of an element whose ID is `myTemplateId`. See the [[60 second setup]] for an example of this.
 
 
 ## Optional
