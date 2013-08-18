@@ -105,14 +105,9 @@ But this might not be what you want - maybe you *did* want it to resolve to `'fo
 
 You have two options - either use a [restricted reference](Mustaches#restricted-references), i.e. `<input value='{{.bar}}'>`, or ensure that `foo` has a `bar` property (even if the initial value is `undefined`).
 
-
-## Focused elements
-
-Ractive will not update a focused element when the underlying data changes (i.e. the change wasn't user-initiated), as this can be deeply confusing for the user.
-
 ## Lazy updates
 
-Under the hood, Ractive binds to various events to ensure that the model is updated instantly - in addition to `change` and `blur`, it binds to keyboard events. In some situations, that's not what you want - if you want to only bind to `change` and `blur`, pass in `lazy: true` as an [initialisation option](Initialisation-options).
+Under the hood, Ractive always binds to the `change` event (and the `click` event in IE, in the case of checkboxes, due to an IE bug). By default, it will also bind to the `input` event, which means the model is updated instantly when the user enters data (the `change` event fires when a change is ['committed by the user'](https://developer.mozilla.org/en-US/docs/Web/Reference/Events/change)). In some situations, that's not what you want - if you want to only bind to `change`, pass in `lazy: true` as an [initialisation option](Initialisation-options).
 
 ## Observing changes
 
