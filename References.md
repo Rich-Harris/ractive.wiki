@@ -118,3 +118,5 @@ Sometimes you may want to reference a property within the current context regard
   <label><input type='checkbox' value='{{.selected}}'> {{description}}</label>
 {{/options}}
 ```
+
+This feature is particularly useful with [two-way binding](https://github.com/Rich-Harris/Ractive/wiki/Two%E2%80%90way-binding) as these references have to be resolved immediately.
