@@ -49,7 +49,7 @@ ractive = new Ractive({
 
 We start with an empty context stack, so to resolve the `user` in `{{#user}}` we skip ahead to step 6 of the algorithm. Is `user` a valid keypath - i.e. does `ractive.data` have a `user` property? Why yes, it does.
 
-Within the `{{#user}}` section, `user` is a context. So we now have a non-empty context stack. So when we come to resolve the `name` in `{{name}}`, we go to step 2. The innermost (and only) context stack is `user`, so we test the keypath `user.name`. Is it valid? Why yes, it is. So the `name` resolves to `user.name`.
+Within the `{{#user}}` section, `user` is a context. So we now have a non-empty context stack - `[ 'user' ]`. So when we come to resolve the `name` in `{{name}}`, we go to step 2. The innermost (and only) context is `user`, so we test the keypath `user.name`. Is it valid? Why yes, it is. So the `name` resolves to `user.name`.
 
 Next up, `{{#messages}}`. The innermost context is still `user`, so we test `user.messages` - bingo. Because it's a section mustache, anything inside it now has a two-level context stack (`[ 'user', 'user.messages' ]`).
 
@@ -106,3 +106,15 @@ ractive = new Ractive({
 ```
 
 Whenever Ractive sees `{{.}}`, it simply resolves it to the innermost context - `items.0`, `items.1`, `items.2`.
+
+In Ractive (but not Mustache), you can use `{{this}}` in place of `{{.}}`. This is because it looks better in expressions - `{{ this.toFixed(1) }}` looks much nicer than `{{ ..toFixed(1) }}` (for example).
+
+## Restricted references
+
+Sometimes you may want to reference a property within the current context regardless of whether that property currently exists. For those situations you can use what's called a *restricted reference* (note that this feature does not exist in vanilla Mustache):
+
+```html
+{{#options}}
+  <label><input type='checkbox' value='{{.selected}}'> {{description}}</label>
+{{/options}}
+```
