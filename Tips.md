@@ -5,4 +5,4 @@ Using Ractive with...
 * [...RequireJS](Using-Ractive-with-RequireJS)
 * [...Browserify](Using-Ractive-with-Browserify)
 * [...promises and deferreds](Using-Ractive-with-promises-and-deferreds)
-* [...jQuery Mobile)(Using-Ractive-with-jQuery-Mobile)
+* [...jQuery Mobile](Using-Ractive-with-jQuery-Mobile)
