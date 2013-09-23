@@ -7,9 +7,6 @@
 
 Other templating languages borrow liberally from Mustache. [Handlebars](http://handlebarsjs.com) has a mustache-like syntax, as does [Angular](http://angularjs.org).
 
-Ractive is completely backwards-compatible with Mustache*, but adds three additional features (index references, restricted references, and expressions) which are detailed below.
-
-
 ## What are mustaches?
 
 Within this documentation, and within Ractive's code, 'mustache' means two things - a snippet of a template which uses mustache delimiters, such as `{{name}}`, and the object within our [[parallel DOM]] that is responsible for listening to data changes and updating the (real) DOM.
@@ -23,10 +20,10 @@ As well as simple *interpolators* like `{{name}}`, the other mustaches types - s
 
 ## Extensions
 
-Ractive implements three key additional features that are not in the Mustache specification.
+Ractive is completely backwards-compatible with Mustache*, but adds four additional features (index references, object iteration, restricted references, and expressions) which are detailed below.
 
 
-### Index references
+### Array Index references
 
 Index references are a way of determining where we are within a list section. It's best explained with an example:
 
@@ -47,6 +44,39 @@ If you then set `items` to `[{content: 'zero'}, {content: 'one'}, {content: 'two
 
 This is particularly useful when you need to respond to user interaction. For example you could add a `data-index='{{i}}'` attribute, then easily find which item a user clicked on.
 
+### Object Iteration
+
+Mustache can also iterate over objects, rather than array. The syntax is the same as for Array indices. Given the following ractive:
+
+ractive = new Ractive({
+  el: container,
+  template: template,
+  data: {
+    users: {
+      1: { name: 'Joe' },
+      2: { name: 'Jane' },
+      3: { name: 'Mary' }
+    }
+  }
+});
+
+We can iterate over the users object with the following:
+
+```html
+<ul>
+  {{#users:userid}}
+    <li>{{userid}}: {{name}}</li>
+  {{/users}}
+</ul>
+```
+
+```html
+<ul>
+  <li>1: Joe</li>
+  <li>2: Jane</li>
+  <li>3: Mary</li>
+</ul>
+```
 
 ### Restricted references
 
