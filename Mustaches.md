@@ -54,9 +54,9 @@ ractive = new Ractive({
   template: template,
   data: {
     users: {
-      joe@example.com: { name: 'Joe' },
-      jane@example.com: { name: 'Jane' },
-      mary@example.com: { name: 'Mary' }
+      'joe@example.com': { name: 'Joe' },
+      'jane@example.com': { name: 'Jane' },
+      'mary@example.com': { name: 'Mary' }
     }
   }
 });
