@@ -5,7 +5,7 @@ Ractive wiki - under construction
 * [[Glossary]]
 * [[Tips]]
 * [[API reference]]
-* [Mustache Templating](Mustaches)
+* [[Mustaches]]
 
 Other links
 -----------
