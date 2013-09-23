@@ -20,7 +20,7 @@ As well as simple *interpolators* like `{{name}}`, the other mustaches types - s
 
 ## Extensions
 
-Ractive is completely backwards-compatible with Mustache*, but adds four additional features (index references, object iteration, restricted references, and expressions) which are detailed below.
+Ractive is completely backwards-compatible with Mustache*, but adds four additional features (array index references, object iteration, restricted references, and expressions) which are detailed below.
 
 
 ### Array Index references
@@ -48,6 +48,7 @@ This is particularly useful when you need to respond to user interaction. For ex
 
 Mustache can also iterate over objects, rather than array. The syntax is the same as for Array indices. Given the following ractive:
 
+```javascript
 ractive = new Ractive({
   el: container,
   template: template,
@@ -59,6 +60,7 @@ ractive = new Ractive({
     }
   }
 });
+```
 
 We can iterate over the users object with the following:
 
