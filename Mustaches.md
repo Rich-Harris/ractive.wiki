@@ -54,9 +54,9 @@ ractive = new Ractive({
   template: template,
   data: {
     users: {
-      1: { name: 'Joe' },
-      2: { name: 'Jane' },
-      3: { name: 'Mary' }
+      joe@example.com: { name: 'Joe' },
+      jane@example.com: { name: 'Jane' },
+      mary@example.com: { name: 'Mary' }
     }
   }
 });
@@ -66,17 +66,17 @@ We can iterate over the users object with the following:
 
 ```html
 <ul>
-  {{#users:userid}}
-    <li>{{userid}}: {{name}}</li>
+  {{#users:email}}
+    <li>{{email}}: {{name}}</li>
   {{/users}}
 </ul>
 ```
 
 ```html
 <ul>
-  <li>1: Joe</li>
-  <li>2: Jane</li>
-  <li>3: Mary</li>
+  <li>joe@example.com: Joe</li>
+  <li>jane@example.com: Jane</li>
+  <li>mary@example.com: Mary</li>
 </ul>
 ```
 
