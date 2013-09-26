@@ -10,6 +10,7 @@ Create a new Ractive instance. See [[Initialisation options]] for a breakdown of
 * [[ractive.animate()]]
 * [[ractive.get()]]
 * [[ractive.update()]]
+* [[ractive.updateModel()]]
 * [[ractive.teardown()]]
 * [[ractive.observe()]]
 * [[ractive.on()]]
