@@ -11,13 +11,13 @@ If no `keypath` is specified, all mustaches and observers will be checked.
     `String`  
     The keypath to treat as 'dirty'. Any mustaches or observers that depend (directly or indirectly) on this keypath will be checked to see if they need to re-render
 
-* complete - **not yet implemented**  
+* complete
     `Function`  
     A function that will be called, with `ractive` as `this`, when any [[transitions]] triggered by the update have completed
 
 
 ### ractive.update([complete])
 
-* complete - **not yet implemented**  
+* complete
     `Function`  
     A function that will be called, with `ractive` as `this`, when any [[transitions]] triggered by the update have completed
