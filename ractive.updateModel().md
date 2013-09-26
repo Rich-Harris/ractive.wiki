@@ -16,8 +16,6 @@ ractive.updateModel();
 alert( ractive.get( 'name' ) ); // alerts 'Jim'
 ```
 
-If a `keypath` is not specified, all two-way bindings will be checked.
-
 ### ractive.updateModel( keypath [, cascade] )
 
 * **keypath**  
@@ -30,3 +28,5 @@ If a `keypath` is not specified, all two-way bindings will be checked.
 
 
 ### ractive.updateModel()
+
+If a `keypath` is not specified, all two-way bindings will be checked.
