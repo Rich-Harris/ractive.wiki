@@ -7,6 +7,11 @@ Ractive wiki - under construction
 * [[API reference]]
 * [[Mustaches]]
 
+Community
+---------
+
+* [[Community event definitions]]
+
 Other links
 -----------
 
