@@ -10,7 +10,7 @@ Ractive wiki - under construction
 Community contributions
 -----------------------
 
-* [Event definitions](Community-event-definitions)
+* [Event definitions](wiki/Community-event-definitions)
 
 Other links
 -----------
