@@ -37,8 +37,9 @@ See [[Events]].
 * [[Ractive.extend()]]
 ...more to come...
 
-## Shared properties
+## Plugins and shared properties
 
+* [[Ractive.adaptors]]
 * [[Ractive.eventDefinitions]]
 * [[Ractive.easing]]
 * [Ractive.partials](Ractive.partials %28global%29)
