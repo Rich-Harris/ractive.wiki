@@ -20,7 +20,7 @@ As well as simple *interpolators* like `{{name}}`, the other mustaches types - s
 
 ## Extensions
 
-Ractive is completely backwards-compatible with Mustache*, but adds four additional features (array index references, object iteration, restricted references, and expressions) which are detailed below.
+Ractive is completely backwards-compatible with Mustache*, but adds five additional features (array index references, object iteration, restricted references, ancestor references and expressions) which are detailed below.
 
 
 ### Array Index references
@@ -100,6 +100,44 @@ ractive = new Ractive({
   data: { bar: true, foo: {} }
 });
 ```
+
+
+### Ancestor references
+
+Very occasionally, you might need to refer explicitly to a property higher up in the tree to avoid naming conflicts. You can do that by prefixing references with `../` (or `../../`, or `../../../`...):
+
+```html
+<h1>Blog posts by {{name}}</p>
+
+<ul class='blog-posts'>
+  {{#posts}}
+    <li><a href='{{ slugify(../../name) }}/{{ slugify(name) }}'>{{name}}</a></li>
+  {{/posts}}
+</ul>
+```
+
+```js
+var ractive = new Ractive({
+  el: document.body,
+  template: myTemplate,
+  data: {
+    name: 'Rich',
+    posts: [
+      { name: 'This is a blog post' },
+      { name: 'And so is this }
+    ],
+    slugify: function ( str ) {
+      var slug;
+      /* SOME CODE HAPPENS */
+      return slug;
+    }
+  }
+});
+```
+
+In this example, some damn fool decided it would be a good idea to give posts a 'name' property as well as authors. Which means that in the `href` attribute, it wouldn't be possible to refer to the root-level `name` property, because it would always resolve to the `name` property of the current post - and that's no good, because the root-level `name` property is used to construct the URL.
+
+By using `../../name` instead of `name`, we're saying 'go up one level (to `posts`), then up one more (to the root), and *then* look for the `name` property'.
 
 
 ### Expressions
