@@ -124,7 +124,7 @@ var ractive = new Ractive({
     name: 'Rich',
     posts: [
       { name: 'This is a blog post' },
-      { name: 'And so is this }
+      { name: 'And so is this' }
     ],
     slugify: function ( str ) {
       var slug;
