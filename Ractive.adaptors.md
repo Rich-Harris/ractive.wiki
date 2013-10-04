@@ -233,12 +233,17 @@ boxAdaptor = {
 You can see this adaptor in action [in a JSFiddle here](http://jsfiddle.net/rich_harris/ATAgH/). Notice that because our wrapper includes a `set` method, [[two‐way binding]] works seamlessly.
 
 
-How to use the adaptor
-----------------------
+Adding polish
+-------------
 
-When you create a new Ractive instance, you 
+This adaptor works, but we can improve it. Rather than re-creating the `teardown`, `get`, `set`, and `reset` methods each time we wrap a box, we can use prototypal inheritance instead. Study the [existing adaptors](https://github.com/Rich-Harris/Ractive/tree/master/plugins/adaptors) to see this in action.
 
-Making it more efficient
-------------------------
+Something else to be aware of: there is no built-in mechanism for avoiding infinite loops. If your wrapper calls `ractive.set()`, and that causes the wrapper's `set()` method to be called, which causes the underlying object to change, triggering an event which causes `ractive.set()` to be called, then a 'Maximum call stack size exceeded' message isn't far away.
 
-This adaptor works, but we can improve it
+This isn't a problem with primitive values (numbers, strings, booleans and so on) because Ractive doesn't bother calling `set()` if a value hasn't changed. But with objects and arrays, there's no easy and performant way to tell if the contents have changed, so `set()` gets called *in case something changed* rather than *because something changed*. You can solve this problem with a short-circuiting mechanism - again, study the examples.
+
+
+Share your adaptors!
+--------------------
+
+If you create an adaptor that you think other developers would be able to use, please send a pull request.
