@@ -5,6 +5,45 @@ Adaptors are a way of teaching Ractive to communicate seamlessly with other libr
 It's probably easier to show, rather than tell: [this example application](http://ractivejs.org/examples/backbone) uses Backbone models describing all the James Bond films. The [code for the Backbone adaptor is here](https://github.com/Rich-Harris/Ractive/blob/master/plugins/adaptors/Backbone.js).
 
 
+Using adaptors
+--------------
+
+Add the adaptor code to your app. Using the Backbone adaptor as an example:
+
+```html
+<script src='lib/underscore.js'></script> <!-- Backbone dependency -->
+<script src='lib/backbone.js'></script>
+<script src='lib/Ractive.js'></script>
+
+<!-- the adaptor -->
+<script src='lib/adaptors/Backbone.js'></script>
+```
+
+If you're using module loaders, beware - the adaptor needs to execute in a context where `Backbone` means Backbone. If it's wrapped up as an AMD module then it won't be available as a global variable. Solving this is left as an exercise to the reader (as the specifics will vary from app to app).
+
+When you create a new Ractive instance, you can specify which adaptors to use like so:
+
+```js
+ractive = new Ractive({
+  el: container,
+  template: myTemplate,
+  data: myBackboneModel,
+  adaptors: [ 'Backbone' ]
+});
+```
+
+Ractive will then see if there's a `Backbone` property of `Ractive.adaptors`. (If not, an error will be thrown.) Alternatively, you can pass in the adaptor itself rather than the name, e.g.
+
+```js
+ractive = new Ractive({
+  el: container,
+  template: myTemplate,
+  data: myBackboneModel,
+  adaptors: [ Ractive.adaptors.Backbone ]
+});
+```
+
+
 Creating your own adaptors
 --------------------------
 
@@ -192,3 +231,14 @@ boxAdaptor = {
 ```
 
 You can see this adaptor in action [in a JSFiddle here](http://jsfiddle.net/rich_harris/ATAgH/). Notice that because our wrapper includes a `set` method, [[two‐way binding]] works seamlessly.
+
+
+How to use the adaptor
+----------------------
+
+When you create a new Ractive instance, you 
+
+Making it more efficient
+------------------------
+
+This adaptor works, but we can improve it
