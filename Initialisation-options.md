@@ -41,6 +41,9 @@ ractive = new Ractive({
 * **modifyArrays** <em>`Boolean`</em>  
     Defaults to `true`. Whether or not to modify array mutator methods to enable frictionless data binding with lists (see [[array modification]]).
 
+* **magic** <em>`Boolean`</em>  
+    Defaults to `false`. Whether or not to wrap data in ES5 accessors (see [[magic mode]]).
+
 * **twoway** <em>`Boolean`</em>  
     Defaults to `true`. Whether or not two-way data binding is enabled (see [[Two‐way binding]]).
 
