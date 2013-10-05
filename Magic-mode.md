@@ -10,6 +10,7 @@ var model = { message: 'hello' };
 var ractive = new Ractive({
   el: container,
   template: 'message: {{message}}',
+  magic: true,
   data: model
 });
 
