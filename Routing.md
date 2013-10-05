@@ -4,4 +4,4 @@ Client-side routing allows you to navigate around a web app without having to re
 
 For a good introduction to routing, see [this Stack Overflow answer](http://stackoverflow.com/a/10076125/2742396).
 
-There are a number of decent routing-only libraries available, such as these: http://microjs.com/#rout. [page.js](http://visionmedia.github.io/page.js/) is a popular choice. Alternatively, if you're already using Backbone (see [[Using Ractive with Backbone]]), you could use [Backbone.Router](http://backbonejs.org/#Router).
+There are a number of decent routing-only libraries available - see [microjs.com](http://microjs.com/#rout) for starters. [page.js](http://visionmedia.github.io/page.js/) is a popular choice. Alternatively, if you're already using Backbone (see [[Using Ractive with Backbone]]), you could use [Backbone.Router](http://backbonejs.org/#Router).
