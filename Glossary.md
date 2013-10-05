@@ -15,4 +15,6 @@ That said, if you're curious about some of the inner workings of Ractive, and wa
 * [[Two‐way binding]]
 * [[Templates]]
 * [[Partials]]
+* [[Adaptors]]
 * [[Array modification]]
+* [[Magic mode]]
