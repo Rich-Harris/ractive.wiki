@@ -1,3 +1,5 @@
+> [Wiki](Home) ▸ [[API reference]] ▸ [[ractive.animate()]]
+
 Similar to [[ractive.set()]], this will update the data and re-render any affected mustaches (and notify [[observers]]).
 
 All animations are handled by a global timer that is shared between Ractive instances (and which only runs if there are one or more animations still in progress), so you can trigger as many separate animations as you like without worrying about timer congestion. Where possible, `requestAnimationFrame` is used rather than `setTimeout`.
