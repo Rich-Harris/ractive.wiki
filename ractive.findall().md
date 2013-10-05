@@ -1,1 +1,0 @@
-> [Wiki](Home) ▸ [[API reference]] ▸ [[ractive.findAll()]]
