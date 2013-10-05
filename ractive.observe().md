@@ -23,6 +23,10 @@ Returns an object with a `cancel` method, for cancelling the observer
         `Boolean`  
         Defaults to `true`. Whether or not to initialise the observer, i.e. call the function with the current value of `keypath` as the first argument and `undefined` as the second
 
+    * defer  
+        `Boolean`
+        Defaults to `false`, in which case observers will fire before any DOM changes take place. If `true`, the observer will fire once the DOM has been updated.
+
     * context  
         Defaults to `ractive`. The context the observer is called in (i.e. the value of `this`)
 
