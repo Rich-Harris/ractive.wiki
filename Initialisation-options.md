@@ -35,8 +35,8 @@ ractive = new Ractive({
 * **complete** <em>`Function`</em>  
     a function that will be called when render is complete (i.e. all intro transitions have finished. If there are no intro transitions, this function will be called as soon as the instance is created)
 
-* **bindings** <em>`Array`</em>  
-    See [[Bindings]]
+* **adaptors** <em>`Array`</em>  
+    See [[Adaptors]]
 
 * **modifyArrays** <em>`Boolean`</em>  
     Defaults to `true`. Whether or not to modify array mutator methods to enable frictionless data binding with lists (see [[array modification]]).
