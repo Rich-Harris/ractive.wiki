@@ -7,7 +7,7 @@ Not all selectors can be used to get a live list - the selector must be a **tag 
 Non-live lists are generated with `querySelectorAll()`.
 
 
-### ractive.findAll( selector, live )
+### ractive.findAll( selector[, live ] )
 Returns a `NodeList`
 
 * **selector**  
