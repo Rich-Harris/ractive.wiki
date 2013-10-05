@@ -1,4 +1,4 @@
-> [Wiki](Home) ▸ [[API reference]] ▸ [[ractive.teardown()]]
+> [Wiki](Home) ▸ [[API reference]] ▸ [[ractive.observe()]]
 
 Observes the data at a particular [keypath](Keypaths). Unless specified otherwise, the *observer* will be *initialised* once as soon as you create the observer, with `undefined` as `oldValue`. Thereafter it will be *notified* whenever the *observed keypath* changes.
 
