@@ -6,18 +6,20 @@ Create a new Ractive instance. See [[Initialisation options]] for a breakdown of
 
 ## Instance methods
 
-* [[ractive.set()]]
 * [[ractive.animate()]]
+* [[ractive.find()]]
+* [[ractive.findAll()]]
+* [[ractive.fire()]]
 * [[ractive.get()]]
+* [[ractive.observe()]]
+* [[ractive.off()]]
+* [[ractive.on()]]
+* [[ractive.renderHTML()]]
+* [[ractive.set()]]
+* [[ractive.teardown()]]
+* [[ractive.unbind()]]
 * [[ractive.update()]]
 * [[ractive.updateModel()]]
-* [[ractive.teardown()]]
-* [[ractive.observe()]]
-* [[ractive.on()]]
-* [[ractive.off()]]
-* [[ractive.fire()]]
-* [[ractive.unbind()]]
-* [[ractive.renderHTML()]]
 
 
 ## Instance properties
