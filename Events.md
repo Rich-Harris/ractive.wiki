@@ -100,8 +100,8 @@ var Catalogue = Ractive.extend({
   init: function ( options ) {
     var self = this, items = options.items;
 
-    this.on( 'select', function ( event, el ) {
-      var index = el.getAttribute( 'data-index' );
+    this.on( 'select', function ( event ) {
+      var index = event.node.getAttribute( 'data-index' );
       self.fire( 'selected', items[ index ] );
     });
   }
