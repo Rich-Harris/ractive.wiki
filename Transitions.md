@@ -18,11 +18,10 @@ A handful of [default transitions](Ractive.transitions %28global%29) are include
 Transition functions should look like this (for this example, we're making the transition globally available by adding it to [Ractive.transitions](Ractive.transitions %28global%29):
 
 ```js
-Ractive.transitions.myTransition = function ( el, complete, params, info, isIntro ) {
+Ractive.transitions.myTransition = function ( el, complete, params, isIntro ) {
   // `el` is the element we're transitioning
   // `complete` is a function which must be called once the transition is complete
   // `params` is any parameters defined in the template (see below)
-  // `info` reports how many transitions have been initiated
   // `isIntro` is `true` if this is an intro transition, `false` otherwise
 };
 ```
@@ -49,42 +48,6 @@ Your transition may support (or require) parameters. These can be expressed in t
 
 If the parameters can be parsed with JSON.parse, they will be, otherwise they will be treated as a string.
 
-
-### info
-
-This is an object with a single property, `i`, indicating how many transitions have started in the current cycle ('cycle' meaning 'group of transitions initiated by a call to [[ractive.set()]], [[ractive.update()]], [[ractive.teardown()]] or to a mutator method on a [modified array](Array modification)').
-
-This is useful if you want transitions to be staggered, for example:
-
-```js
-Ractive.transitions.myStaggeredTransition = function ( el, complete, params, info, isIntro ) {
-  var delay = info.i * 20;
-
-  // do any setup work, e.g. transforming or hiding the element
-
-  setTimeout( function () {
-    // do transition here, then call `complete`
-  }, delay );
-});
-```
-
-If you want to know the total number of transitions triggered in a cycle (for example to reverse the stagger order, or ensure that all transitions take place over a set time period), the easiest way is to use `setTimeout` with a delay of `0` - by the time the timeout executes, `info.i` will have reached the total:
-
-```js
-Ractive.transitions.myReversedStaggeredTransition = function ( el, complete, params, info, isIntro ) {
-  var i = info.i;
-
-  // do any setup work, e.g. transforming or hiding the element
-
-  setTimeout( function () {
-    var total = info.i, delay = ( total - i ) * 20;
-
-    setTimeout( function () {
-      // do transition here, then call `complete`
-    }, delay );
-  }, 0 );
-});
-```
 
 ### isIntro
 
