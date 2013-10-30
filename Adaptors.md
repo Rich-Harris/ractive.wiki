@@ -236,7 +236,7 @@ You can see this adaptor in action [in a JSFiddle here](http://jsfiddle.net/rich
 Adding polish
 -------------
 
-This adaptor works, but we can improve it. Rather than re-creating the `teardown`, `get`, `set`, and `reset` methods each time we wrap a box, we can use prototypal inheritance instead. Study the [existing adaptors](https://github.com/Rich-Harris/Ractive/tree/master/plugins/adaptors) to see this in action.
+This adaptor works, but we can improve it. Rather than re-creating the `teardown`, `get`, `set`, and `reset` methods each time we wrap a box, we can use prototypal inheritance instead. Study the existing adaptors to see this in action.
 
 Something else to be aware of: there is no built-in mechanism for avoiding infinite loops. If your wrapper calls `ractive.set()`, and that causes the wrapper's `set()` method to be called, which causes the underlying object to change, triggering an event which causes `ractive.set()` to be called, then a 'Maximum call stack size exceeded' message isn't far away.
 
