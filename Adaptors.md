@@ -2,7 +2,7 @@
 
 Adaptors are a way of teaching Ractive to communicate seamlessly with other libraries such as Backbone. This means that you can, for example, have some or all of your app's data handled by Backbone - including fetching from and saving to your server, validation, sorting, filtering and so on - but still build a reactive user interface using Ractive, without having to create custom View classes or adding a whole load of event binding code.
 
-It's probably easier to show, rather than tell: [this example application](http://ractivejs.org/examples/backbone) uses Backbone models describing all the James Bond films. The [code for the Backbone adaptor is here](https://github.com/Rich-Harris/Ractive/blob/master/plugins/adaptors/Backbone.js).
+It's probably easier to show, rather than tell: [this example application](http://ractivejs.org/examples/backbone) uses Backbone models describing all the James Bond films. The [code for the Backbone adaptor is here](https://github.com/RactiveJS/plugins.adaptors.Backbone).
 
 
 Using adaptors
@@ -16,10 +16,10 @@ Add the adaptor code to your app. Using the Backbone adaptor as an example:
 <script src='lib/Ractive.js'></script>
 
 <!-- the adaptor -->
-<script src='lib/adaptors/Backbone.js'></script>
+<script src='lib/adaptors/Ractive-Backbone.js'></script>
 ```
 
-If you're using module loaders, beware - the adaptor needs to execute in a context where `Backbone` means Backbone. If it's wrapped up as an AMD module then it won't be available as a global variable. Solving this is left as an exercise to the reader (as the specifics will vary from app to app).
+If you're using module loaders, beware - the adaptor needs access to both `Ractive` and `Backbone`. You may need to change your paths config (or equivalent), or modify the adaptor source code to fit your app.
 
 When you create a new Ractive instance, you can specify which adaptors to use like so:
 
@@ -246,4 +246,4 @@ This isn't a problem with primitive values (numbers, strings, booleans and so on
 Share your adaptors!
 --------------------
 
-If you create an adaptor that you think other developers would be able to use, please send a pull request.
+If you create an adaptor that you think other developers would be able to use, please share it via [@RactiveJS](http://twitter.com/RactiveJS)!
