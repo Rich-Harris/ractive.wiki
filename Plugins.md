@@ -1,0 +1,27 @@
+> [Wiki](Home) ▸ [[Plugins]]
+
+Plugins allow you to augment Ractive with extra functionality. You can create your own plugins - see the [[Plugin APIs]] page and the [plugin template](https://github.com/RactiveJS/Plugin-template) to get started.
+
+
+## Adaptors
+
+* [Backbone](http://ractivejs.org/examples/backbone)
+* TODO Ractive (synchronise several Ractive instances)
+* TODO Object.observe
+
+
+## Decorators
+
+* TODO Sortable
+
+
+## Events
+
+* [Hover](http://ractivejs.github.io/Ractive-events-hover)
+
+
+## Transitions
+
+* [Slide](http://ractivejs.github.io/Ractive-transitions-slide)
+* [Fly](http://ractivejs.github.io/Ractive-transitions-fly)
+* [Typewriter](http://ractivejs.github.io/Ractive-transitions-typewriter)
