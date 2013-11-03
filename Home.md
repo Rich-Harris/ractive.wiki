@@ -4,6 +4,7 @@ Ractive wiki - under construction
 * [[60 second setup]]
 * [[Glossary]]
 * [[Tips]]
+* [[Plugins]]
 * [[API reference]]
 * [[Mustaches]]
 
