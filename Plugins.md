@@ -12,7 +12,7 @@ Plugins allow you to augment Ractive with extra functionality. You can create yo
 
 ### Decorators
 
-* TODO Sortable
+* [Sortable](http://ractivejs.github.io/Ractive-decorators-sortable/)
 
 
 ### Events
