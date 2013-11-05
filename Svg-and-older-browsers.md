@@ -4,8 +4,8 @@ Ractive doesn't mind whether you're rendering HTML or SVG - it treats both the s
 
 If your template includes SVG, these browsers will throw an error along the following lines:
 
-```
-This browser does not support namespaces other than http://www.w3.org/1999/xhtml. The most likely cause of this error is that you're trying to render SVG in an older browser. See https://github.com/Rich-Harris/Ractive/wiki/SVG-and-older-browsers for more information
+```js
+'This browser does not support namespaces other than http://www.w3.org/1999/xhtml. The most likely cause of this error is that you're trying to render SVG in an older browser. See https://github.com/Rich-Harris/Ractive/wiki/SVG-and-older-browsers for more information'
 ```
 
 Unfortunately, [the only winning move is not to play](http://xkcd.com/601/). In other words, you will need to explicitly choose not to try and render SVG.
