@@ -7,6 +7,7 @@ Ractive wiki - under construction
 * [[Plugins]]
 * [[API reference]]
 * [[Mustaches]]
+* [[Troubleshooting]]
 
 Community contributions
 -----------------------
