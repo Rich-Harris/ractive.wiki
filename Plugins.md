@@ -19,6 +19,7 @@ Plugins allow you to augment Ractive with extra functionality. You can create yo
 
 * [Tap](http://ractivejs.github.io/Ractive-events-tap)
 * [Hover](http://ractivejs.github.io/Ractive-events-hover)
+* [Mousewheel](http://ractivejs.github.io/Ractive-events-mousewheel)
 
 
 ### Transitions
