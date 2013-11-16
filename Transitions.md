@@ -5,10 +5,10 @@
 Transitions allow you to control how elements are first rendered and how they are removed from the DOM. They are added with `intro` and `outro` directives, which look like attributes within a template (but are not rendered to the DOM as attributes):
 
 ```html
-<div intro='fadeIn'>This element will fade in gradually when it renders</div>
+<div intro='fade'>This element will fade in gradually when it renders</div>
 ```
 
-This works because (or rather, if) Ractive is able to find a `fadeIn` function on either [ractive.transitions](ractive.transitions %28instance%29) (i.e. instance-specific transitions) or [Ractive.transitions](Ractive.transitions %28global%29) (i.e. globally-available transitions).
+This works because (or rather, if) Ractive is able to find a `fade` function on either [ractive.transitions](ractive.transitions %28instance%29) (i.e. instance-specific transitions) or [Ractive.transitions](Ractive.transitions %28global%29) (i.e. globally-available transitions).
 
 A handful of [default transitions](Ractive.transitions %28global%29) are included, but it's easy to add your own.
 
