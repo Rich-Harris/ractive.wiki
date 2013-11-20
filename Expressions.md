@@ -89,6 +89,7 @@ Within an expression, you can use `this` to refer to the current *context*:
     <li>{{this.toUpperCase()}}</li>
   {{/items}}
 </ul>
+```
 
 In regular mustache, we have something called the *implicit iterator* - `{{.}}` - which does the same thing. Ractive allows you to use `this` in place of `.` for purely aesthetic reasons.
 
