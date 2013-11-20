@@ -78,6 +78,21 @@ When we *evaluate* `{{ a + b }}` or `{{ c+d }}`, we can therefore use the same f
 All of this means that you could have an expression within a list section that was repeated 10,000 times, and the corresponding function would be created once *at most*, and only called when necessary.
 
 
+## The `this` reference
+
+Within an expression, you can use `this` to refer to the current *context*:
+
+```html
+<ul>
+  {{#items}}
+    <!-- here, `this` means 'the current array member' -->
+    <li>{{this.toUpperCase()}}</li>
+  {{/items}}
+</ul>
+
+In regular mustache, we have something called the *implicit iterator* - `{{.}}` - which does the same thing. Ractive allows you to use `this` in place of `.` for purely aesthetic reasons.
+
+
 ## Supported global objects
 
 * `Array`
