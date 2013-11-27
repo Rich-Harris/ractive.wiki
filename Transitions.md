@@ -41,7 +41,7 @@ Since transitions are asynchronous by their nature, every transition **must** ca
 Your transition may support (or require) parameters. These can be expressed in the template with `intro-params` and `outro-params`:
 
 ```html
-<div intro='flyIn' intro-params='{"from":"right","duration":{{duration}},"easing":"easeOut"}'>
+<div intro='flyIn:{"from":"right","duration":{{duration}},"easing":"easeOut"}'>
   This will fly in from right to left over <code>duration</code> milliseconds, using the `easeOut` easing function.
 </div>
 ```
