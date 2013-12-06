@@ -84,7 +84,7 @@ So one the one hand, objects which look identical aren't. On the other, you can 
 
 There are two possible responses to this problem. First, we could do a 'deep clone' of an object whenever we do `ractive.set( keypath, object )`, using an algorithm similar to [jQuery extend](http://api.jquery.com/jQuery.extend/#jQuery-extend-deep-target-object1-objectN). That would mean any references you held to `object` would become irrelevant. It would also mean a whole load of extra computation, and probably some very strange behaviour with cyclical data structures. No thanks.
 
-The second is to sidestep the issue, and simply state that for the purposes of determining whether to notify observers, **no two objects are equal, even when they're identical**.
+The second is to sidestep the issue, and simply state that for the purposes of determining whether to notify observers, **no two objects are equal, even when they're identical** (unless they're both `null`, of course - since `typeof null === 'object'` due to a [bug in the language](http://www.2ality.com/2013/10/typeof-null.html)).
 
 This is the safest, sanest behaviour, but it can lead to unexpected behaviour in one situation - accessing properties within an observer:
 
