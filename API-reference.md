@@ -11,6 +11,7 @@ Create a new Ractive instance. See [[Initialisation options]] for a breakdown of
 * [[ractive.findAll()]]
 * [[ractive.fire()]]
 * [[ractive.get()]]
+* [[ractive.merge()]]
 * [[ractive.observe()]]
 * [[ractive.off()]]
 * [[ractive.on()]]
