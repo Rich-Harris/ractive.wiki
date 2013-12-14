@@ -1,0 +1,3 @@
+> [Wiki](Home) ▸ [[Plugins]] ▸ [[APIs]]
+
+Plugin API documentation coming soon...
