@@ -1,0 +1,3 @@
+> [Wiki](Home) ▸ [[API reference]] ▸ [[ractive.merge()]]
+
+docs coming soon...
