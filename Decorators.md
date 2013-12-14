@@ -1,0 +1,3 @@
+> [Wiki](Home) ▸ [[Glossary]] ▸ [[Decorators]]
+
+Docs coming soon...
