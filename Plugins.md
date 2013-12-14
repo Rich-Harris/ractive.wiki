@@ -28,3 +28,4 @@ Plugins allow you to augment Ractive with extra functionality. You can create yo
 * [Slide](http://ractivejs.github.io/Ractive-transitions-slide)
 * [Fly](http://ractivejs.github.io/Ractive-transitions-fly)
 * [Typewriter](http://ractivejs.github.io/Ractive-transitions-typewriter)
+* [Scale](https://github.com/1N50MN14/Ractive-transitions-scale) - contributed by [@1N50MN14](https://github.com/1N50MN14)
