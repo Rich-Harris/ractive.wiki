@@ -8,21 +8,21 @@ In some situations that won't work, because the arrays contain objects, which ma
 
 ### ractive.merge( keypath, value[, options] )
 
-* **keypath**
+* **keypath**  
     `String`
     The [keypath](Keypaths) of the array we're updating
 
-* **value**
+* **value**  
     `Array`
     The new data to merge in
 
-* options
+* options  
     `Object`
 
-    * compare
-        `Boolean` or `String` or `Function`
+    * compare  
+        `Boolean` or `String` or `Function`  
         If `true`, values will be stringified (with `JSON.stringify`) before comparison. If you pass a string such as `"id"`, array members will be compared on the basis of their properties of that name. Alternatively, pass a function that returns a value with which to compare array members.
 
-    * complete
-        `Function`
+    * complete  
+        `Function`  
         A function that will be called after any [[transitions]] triggered by the merge are complete.
