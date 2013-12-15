@@ -10,7 +10,7 @@ Returns an object with a `cancel` method, for cancelling the observer
 
 * **keypath**  
     `String`  
-    The [keypath](Keypaths) to observe
+    The [keypath](Keypaths) to observe. Any of the keys in this keypath can be a `*` character, which is treated as a wildcard.
 
 * **observer**  
     `Function`  
