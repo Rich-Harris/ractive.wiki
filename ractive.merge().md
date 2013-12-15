@@ -9,11 +9,11 @@ In some situations that won't work, because the arrays contain objects, which ma
 ### ractive.merge( keypath, value[, options] )
 
 * **keypath**  
-    `String`
+    `String`  
     The [keypath](Keypaths) of the array we're updating
 
 * **value**  
-    `Array`
+    `Array`  
     The new data to merge in
 
 * options  
