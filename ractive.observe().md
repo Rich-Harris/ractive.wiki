@@ -14,7 +14,7 @@ Returns an object with a `cancel` method, for cancelling the observer
 
 * **observer**  
     `Function`  
-    The function that will be called, with `newValue` and `oldValue` as arguments (see [[Observers]] for more nuance regarding these arguments), whenever the observed keypath changes value. By default the function will be called with `ractive` as `this`
+    The function that will be called, with `newValue`, `oldValue` and `keypath` as arguments (see [[Observers]] for more nuance regarding these arguments), whenever the observed keypath changes value. By default the function will be called with `ractive` as `this`
 
 * options  
     `Object`  
