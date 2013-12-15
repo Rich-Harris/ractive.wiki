@@ -41,8 +41,8 @@ ractive = new Ractive({
 // The observer will be initialised with ( currentValue, undefined ) unless
 // we pass a third `options` argument in which `init` is `false`. In other
 // words this will alert 'foo.bar changed to 1'
-observer = ractive.observe( 'foo.bar', function ( newValue, oldValue ) {
-  alert( 'foo.bar changed to ' + newValue );
+observer = ractive.observe( 'foo.bar', function ( newValue, oldValue, keypath ) {
+  alert( keypath + ' changed to ' + newValue );
 });
 
 ractive.set( 'foo.bar', 2 ); // alerts 'foo.bar changed to 2'
