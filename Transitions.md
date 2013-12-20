@@ -30,7 +30,7 @@ These arguments are explained below:
 
 ### el
 
-Self-explanatory!
+The element we're transitioning
 
 ### complete
 
