@@ -6,7 +6,7 @@ Plugins allow you to augment Ractive with extra functionality. You can create yo
 ### Adaptors
 
 * [Backbone](http://ractivejs.org/examples/backbone)
-* [Promises](http://lluchs.github.io/Ractive-adaptors-Promise/) - contributed by [@lluchs]
+* [Promises](http://lluchs.github.io/Ractive-adaptors-Promise/) - contributed by [@lluchs](https://github.com/lluchs)
 * TODO Ractive (synchronise several Ractive instances)
 * TODO Object.observe
 
