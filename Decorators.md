@@ -72,7 +72,8 @@ var tooltipDecorator = function ( node, content ) {
   }
 
   // Create some event handlers. NB we can use addEventListener
-  // with impunity, even in old IE, by using a [legacy build](Legacy builds).
+  // with impunity, even in old IE, by using a legacy build:
+  // https://github.com/RactiveJS/Ractive/wiki/Legacy-builds
   handlers = {
     mouseover: function () {
       // Create a tooltip...
