@@ -135,7 +135,7 @@ But wait - what if we don't want to use the `ractive-tooltip` class name? In fac
 There are two ways we could address this. Firstly, we could add a whole load of additional arguments to the decorator directive:
 
 ```html
-<span decorator='tooltip:{{help}},"p","tooltips-ftw",0,-20'>tooltips</span>
+<span decorator='tooltip:"This is a tooltip","p","tooltips-ftw",0,-20'>tooltips</span>
 ```
 
 ```js
