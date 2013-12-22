@@ -29,6 +29,15 @@ var myTransition = function ( t ) {
 };
 ```
 
+## The transition object (`t`)
+
+The `t` object has a few properties and methods designed to make creating transitions easier.
+
+### Properties
+
+* **`t.node`**  
+The node that's entering or leaving the DOM
+
 ## Registering transitions
 
 Now that we've made a transition, we need to make it available to Ractive. As with other plugins, we have a few options, depending on what we plan to do:
