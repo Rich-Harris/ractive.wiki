@@ -38,6 +38,26 @@ The `t` object has a few properties and methods designed to make creating transi
 * **`t.node`**  
 The node that's entering or leaving the DOM
 
+* **`t.isIntro`**  
+Should be self-explanatory...
+
+* **`t.name`**  
+The name of the transition (in our example, 'myTransition')
+
+* **`t.params`**  
+Transition parameters (see below). You won't normally need this, as they are supplied as arguments to the function.
+
+
+### Methods
+
+* **`t.complete()`  
+You must call this within your transition function, otherwise Ractive has no idea whether a transition has finished or not
+
+* **`t.getStyle( prop )`**  
+A convenient way to get a particular style property, or several properties simultaneously. It uses `window.getComputedStyle()` (the [[legacy builds]] include a shim for old IE). If you pass a `String`, e.g. `t.getStyle( 'opacity' )`, it will return the appropriate value; if you pass an `Array`, e.g. `t.getStyle([ 'width', 'height' ])`, it will return an object with values mapped to property names.
+
+Prefixes are applied automatically, so do `t.getStyle( 'transform' )`, not `t.getStyle( '-webkit-transform' ) or whatever. You can use either camelcased or hyphenated styles ('backgroundColor' or 'background-color').
+
 ## Registering transitions
 
 Now that we've made a transition, we need to make it available to Ractive. As with other plugins, we have a few options, depending on what we plan to do:
