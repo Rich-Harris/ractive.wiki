@@ -11,7 +11,7 @@ This works because (or rather, if) Ractive is able to find a `fade` function on 
 To start using transitions, download them from the [[Plugins]] page.
 
 
-## The transition API
+## Creating transitions
 
 Transition functions should look like this (for this example, we're making the transition globally available by adding it to [Ractive.transitions](Ractive.transitions %28global%29):
 
