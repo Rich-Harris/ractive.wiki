@@ -53,7 +53,7 @@ Transition parameters (see below). You won't normally need this, as they are sup
 * **`t.complete()`**  
 You must call this within your transition function, otherwise Ractive has no idea whether a transition has finished or not
 
-* **`t.getStyle( prop )`**  
+* **`t.getStyle(prop)`**  
 A convenient way to get a particular style property, or several properties simultaneously. It uses `window.getComputedStyle()` (the [[legacy builds]] include a shim for old IE). If you pass a `String`, e.g. `t.getStyle( 'opacity' )`, it will return the appropriate value; if you pass an `Array`, e.g. `t.getStyle([ 'width', 'height' ])`, it will return an object with values mapped to property names.
 
 Prefixes are applied automatically, so do `t.getStyle( 'transform' )`, not `t.getStyle( '-webkit-transform' ) or whatever. You can use either camelcased or hyphenated styles ('backgroundColor' or 'background-color').
