@@ -13,41 +13,44 @@ To start using transitions, download them from the [[Plugins]] page.
 
 ## Creating transitions
 
-Transition functions should look like this (for this example, we're making the transition globally available by adding it to [Ractive.transitions](Ractive.transitions %28global%29):
+All we need to do is create a function that receives a transition object, `t`. This function is called when a new element is added to the DOM (if it has an `intro="myTransition"` directive), and when that element is removed from the DOM.
+
+Because transitions are generally asynchronous, we have to call `t.complete()` once they have finished.
 
 ```js
-Ractive.transitions.myTransition = function ( el, complete, params, isIntro ) {
-  // `el` is the element we're transitioning
-  // `complete` is a function which must be called once the transition is complete
-  // `params` is any parameters defined in the template (see below)
-  // `isIntro` is `true` if this is an intro transition, `false` otherwise
+var myTransition = function ( t ) {
+  if ( t.isIntro ) {
+    // we're entering the DOM
+  } else {
+    // we're leaving the DOM
+  }
+
+  doSomeAsynchronousWork().then( t.complete );
 };
 ```
 
-These arguments are explained below:
+## Registering transitions
 
-### el
+Now that we've made a transition, we need to make it available to Ractive. As with other plugins, we have a few options, depending on what we plan to do:
 
-The element we're transitioning
+```js
+// transition is available to all Ractive instances
+Ractive.transitions.myTransition = myTransition;
 
-### complete
+// transition is available to a single Ractive instance:
+ractive = new Ractive({
+  el: 'body',
+  template: template,
+  transitions: {
+    myTransition: myTransition
+  }
+});
 
-Since transitions are asynchronous by their nature, every transition **must** call the `complete` function once the transition is complete. Without doing so, callbacks passed to [[ractive.set()]], [[ractive.update()]] and [[ractive.teardown()]] won't get called, and elements with outro transitions won't be removed from the DOM.
-
-### params
-
-Your transition may support (or require) parameters. These can be expressed in the template with `intro-params` and `outro-params`:
-
-```html
-<div intro='flyIn:{"from":"right","duration":{{duration}},"easing":"easeOut"}'>
-  This will fly in from right to left over <code>duration</code> milliseconds, using the `easeOut` easing function.
-</div>
+// decorator is available to all instances of e.g. RactiveWithTransition:
+RactiveWithTransition = Ractive.extend({
+  transitions: {
+    myTransition: myTransition
+  }
+});
 ```
-
-If the parameters can be parsed with JSON.parse, they will be, otherwise they will be treated as a string.
-
-
-### isIntro
-
-Self-explanatory. Often allows you to use the same function for intros and outros - you just have to e.g. reverse the transition direction.
 
