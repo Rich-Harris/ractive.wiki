@@ -7,7 +7,7 @@ You can use existing decorators from the [[Plugins]] page, or you can easily cre
 
 ## Creating a decorator
 
-For this example we'll create a tooltip decorator. For the impatient, you can see the [finished result in this JSFiddle](TODO).
+For this example we'll create a tooltip decorator. For the impatient, you can see the [finished result in this JSFiddle](http://jsfiddle.net/rich_harris/9g3pB/).
 
 Firstly, we need to add the `decorator` *directive* to any nodes that the decorator should apply to:
 
@@ -64,12 +64,6 @@ So far, we've got a decorator that doesn't actually do anything. Let's fix that.
 ```js
 var tooltipDecorator = function ( node, content ) {
   var tooltip, handlers, eventName;
-
-  // If content is passed as an argument, use that, otherwise
-  // fall back to using the title attribute
-  if ( !content ) {
-    content = node.getAttribute( 'title' );
-  }
 
   // Create some event handlers. NB we can use addEventListener
   // with impunity, even in old IE, by using a legacy build:
