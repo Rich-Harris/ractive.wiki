@@ -13,12 +13,14 @@ To start using transitions, download them from the [[Plugins]] page.
 
 ## Creating transitions
 
-All we need to do is create a function that receives a transition object, `t`. This function is called when a new element is added to the DOM (if it has an `intro="myTransition"` directive), and when that element is removed from the DOM.
+We're going to create a `flash` transition, that flashes text green on intro, and red on outro.
+
+All we need to do is create a function that receives a transition object, `t`. This function is called when a new element is added to the DOM (if it has an `intro="flash"` directive), and when that element is removed from the DOM.
 
 Because transitions are generally asynchronous, we have to call `t.complete()` once they have finished.
 
 ```js
-var myTransition = function ( t ) {
+var flashTransition = function ( t ) {
   if ( t.isIntro ) {
     // we're entering the DOM
   } else {
@@ -42,7 +44,7 @@ The node that's entering or leaving the DOM
 Should be self-explanatory...
 
 * **`t.name`**  
-The name of the transition (in our example, 'myTransition')
+The name of the transition (in our example, 'flash')
 
 * **`t.params`**  
 Transition parameters (see below). You won't normally need this, as they are supplied as arguments to the function.
@@ -67,13 +69,66 @@ You must call this within your transition function, otherwise Ractive has no ide
 * <b>`t.resetStyle()`</b>  
     Resets the style of an element to how it was when you found it. It's good practice to call this at the end of an intro transition - in many transitions, you'll be animating *from* some intro state *to* the state that `t.node` was in when it entered the DOM, which means you'll have redundant inline styles which should be removed.
 
-## An example
 
-Let's create a `flash` transition that highlights objects green when they enter the DOM, and red when they leave. You can see the finished product at [this JSFiddle](TODO).
+## Parameters
+
+Users of your transition can pass parameters like so:
+
+```html
+<p intro='flash:{duration:{{transitionDuration}},color:"blue"}'>this text will flash blue on intro</p>
+```
+
+In this case, the transition function's second argument will be an object with a `duration` property, whose value is whatever `transitionDuration` is at the time the transition happens, and a `color` property whose value is `"blue"`.
+
+By convention, if a user passes a single numeric argument, or the string 'fast' or 'slow', it should be treated as a duration:
+
+```html
+<p intro='flash:500'>this text will flash green (default colour) for 500 milliseconds</p>
+<p intro='flash:fast'>this text will flash for 200 milliseconds</p>
+<p intro='flash:slow'>this text will flash for 600 milliseconds</p>
+```
+
+## Our example flash transition
+
+You can see the finished product at [this JSFiddle](TODO).
 
 ```js
-Ractive.transitions.flash = function ( t ) {
-  /* ... */
+Ractive.transitions.flash = function ( t, params ) {
+  var color, duration;
+
+  // First, we need to know how long the transition should last
+  if ( typeof params === 'number' ) {
+    // Support e.g. `intro="flash:600"
+    duration = params;
+  } else if ( typeof params === 'string' ) {
+    // Support e.g. `intro="flash:slow"`
+    if ( params === 'fast' ) {
+      duration = 200;
+    } else if ( params === 'slow' ) {
+      duration = 600;
+    } else {
+      duration = 400;
+    }
+  } else {
+    // Support e.g. `intro="flash:{duration:300}"`
+    params = params || {};
+    duration = params.duration || 400;
+  }
+
+  // Then, we execute the transition itself
+  color = params.color || ( t.isIntro ? 'rgb(0,255,0)' : 'rgb(255,0,0)' );
+
+  t.setStyle( 'color', color );
+
+  // After the specified duration, reset the style (if we're introing)
+  // then call `t.complete()` to signal that we've finished
+  setTimeout( function () {
+    if ( t.isIntro ) {
+      t.resetStyle();
+    }
+
+    t.complete();
+  }, duration );
 };
 ```
 
