@@ -17,7 +17,7 @@ Firstly, we need to add the `decorator` *directive* to any nodes that the decora
 
 (Directives are just instructions to Ractive - they don't actually get added to the element as attributes.)
 
-Now, the `tooltip` decorator function will be called when the `<span>` is added to the DOM. The first argument to the function is the `<span>` itself; subsequent arguments given after the `:` in the directive will be passed to the function - in this case, there will be a second argument, which is *whatever the value of* `{{help}}` *is at the time the node is rendered*.
+Now, the `tooltip` decorator function will be called when the `<span>` is added to the DOM. The first argument to the function is the `<span>` itself; subsequent arguments given after the `:` in the directive will be passed to the function - in this case, there will be a second argument, which is the 'This is a tooltip' message.
 
 Within that function, we can do whatever we like - the only rule is that it must return an object with a `teardown()` method that gets called if the `<span>` is removed from the DOM:
 
