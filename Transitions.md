@@ -50,7 +50,7 @@ Transition parameters (see below). You won't normally need this, as they are sup
 
 ### Methods
 
-* **`t.complete()`  
+* **`t.complete()`**  
 You must call this within your transition function, otherwise Ractive has no idea whether a transition has finished or not
 
 * **`t.getStyle( prop )`**  
