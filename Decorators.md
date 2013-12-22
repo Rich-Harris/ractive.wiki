@@ -12,7 +12,7 @@ For this example we'll create a tooltip decorator. For the impatient, you can se
 Firstly, we need to add the `decorator` *directive* to any nodes that the decorator should apply to:
 
 ```html
-<p>This text contains <span decorator='tooltip:{{help}}'>tooltips</span>.</p>
+<p>This text contains <span decorator='tooltip:This is a tooltip'>tooltips</span>.</p>
 ```
 
 (Directives are just instructions to Ractive - they don't actually get added to the element as attributes.)
