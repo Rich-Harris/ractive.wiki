@@ -58,7 +58,7 @@ You must call this within your transition function, otherwise Ractive has no ide
 * <b>`t.getStyle(prop)`</b>  
     A convenient way to get a particular style property, or several properties simultaneously, for `t.node`. It uses `window.getComputedStyle()` (the [[legacy builds]] include a shim for old IE). If you pass a `String`, e.g. `t.getStyle('opacity')`, it will return the appropriate value; if you pass an `Array`, e.g. `t.getStyle(['width', 'height'])`, it will return an object with values mapped to property names.
 
-    Prefixes are applied automatically, so do `t.getStyle('transform')`, not `t.getStyle('-webkit-transform') or whatever. You can use either camelcased or hyphenated styles ('backgroundColor' or 'background-color').
+    Prefixes are applied automatically, so do `t.getStyle('transform')`, not `t.getStyle('-webkit-transform')` or whatever. You can use either camelcased or hyphenated styles ('backgroundColor' or 'background-color').
 
 * <b>`t.setStyle(prop, value)`</b>  
     Sets a style on `t.node`, e.g. `t.setStyle('color', 'red')`, or several simultaneously e.g. `t.setStyle({opacity: 0, transform: 'scale(0)'})`. Again, you don't need to worry about prefixes, and you can use camelcased or hyphenated property names.
