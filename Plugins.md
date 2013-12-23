@@ -3,7 +3,7 @@
 Plugins allow you to augment Ractive with extra functionality. You can create your own plugins - see the [[Plugin APIs]] page and the [plugin template](https://github.com/RactiveJS/Plugin-template) to get started.
 
 
-### Adaptors
+### [[Adaptors]]
 
 * [Backbone](http://ractivejs.org/examples/backbone)
 * [Promises](http://lluchs.github.io/Ractive-adaptors-Promise/) - contributed by [@lluchs](https://github.com/lluchs)
@@ -11,12 +11,12 @@ Plugins allow you to augment Ractive with extra functionality. You can create yo
 * TODO Object.observe
 
 
-### Decorators
+### [[Decorators]]
 
 * [Sortable](http://ractivejs.github.io/Ractive-decorators-sortable/)
 
 
-### Events
+### [[Events]]
 
 * [Tap](http://ractivejs.github.io/Ractive-events-tap)
 * [Hover](http://ractivejs.github.io/Ractive-events-hover)
@@ -24,7 +24,7 @@ Plugins allow you to augment Ractive with extra functionality. You can create yo
 * [Keys](http://ractivejs.github.io/Ractive-events-keys)
 
 
-### Transitions
+### [[Transitions]]
 
 * [Fade](http://ractivejs.github.io/Ractive-transitions-fade)
 * [Slide](http://ractivejs.github.io/Ractive-transitions-slide)
