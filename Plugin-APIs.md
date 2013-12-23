@@ -1,4 +1,4 @@
-> [Wiki](Home) ▸ [[Plugins]] ▸ [[APIs]]
+> [Wiki](Home) ▸ [[Plugins]] ▸ [APIs](Plugin APIs)
 
 You can create plugins for Ractive that add new features. The plugin APIs are documented on these pages:
 
