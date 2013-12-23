@@ -138,21 +138,21 @@ Now that we've made a transition, we need to make it available to Ractive. As wi
 
 ```js
 // transition is available to all Ractive instances
-Ractive.transitions.myTransition = myTransition;
+Ractive.transitions.flash = flashTransition;
 
 // transition is available to a single Ractive instance:
 ractive = new Ractive({
   el: 'body',
   template: template,
   transitions: {
-    myTransition: myTransition
+    flash: flashTransition
   }
 });
 
 // decorator is available to all instances of e.g. RactiveWithTransition:
 RactiveWithTransition = Ractive.extend({
   transitions: {
-    myTransition: myTransition
+    flash: flashTransition
   }
 });
 ```
