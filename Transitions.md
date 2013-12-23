@@ -93,12 +93,12 @@ By convention, if a user passes a single numeric argument, or the string 'fast' 
 You can see the finished product at [this JSFiddle](TODO).
 
 ```js
-Ractive.transitions.flash = function ( t, params ) {
+flashTransition = function ( t, params ) {
   var color, duration;
 
   // First, we need to know how long the transition should last
   if ( typeof params === 'number' ) {
-    // Support e.g. `intro="flash:600"
+    // Support e.g. `intro="flash:600"`
     duration = params;
   } else if ( typeof params === 'string' ) {
     // Support e.g. `intro="flash:slow"`
@@ -107,12 +107,12 @@ Ractive.transitions.flash = function ( t, params ) {
     } else if ( params === 'slow' ) {
       duration = 600;
     } else {
-      duration = 400;
+      duration = 400;  // 400 milliseconds is default
     }
   } else {
     // Support e.g. `intro="flash:{duration:300}"`
     params = params || {};
-    duration = params.duration || 400;
+    duration = params.duration || 400;  // 400 milliseconds is default
   }
 
   // Then, we execute the transition itself
