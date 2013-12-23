@@ -64,7 +64,7 @@ You must call this within your transition function, otherwise Ractive has no ide
     Sets a style on `t.node`, e.g. `t.setStyle('color', 'red')`, or several simultaneously e.g. `t.setStyle({opacity: 0, transform: 'scale(0)'})`. Again, you don't need to worry about prefixes, and you can use camelcased or hyphenated property names.
 
 * <b>`t.animateStyle(props)`</b>  
-    Animates to a map of properties, then calls `t.resetStyle()` and `t.complete()` automatically. You can control the duration and easing with `t.duration` and `t.easing` (this must be a [valid CSS easing property](http://cubic-bezier.com/#.17,.67,.83,.67)). **NB** this method's signature will be changed in future! See [this issue](TODO) for more info.
+    Animates to a map of properties, then calls `t.resetStyle()` and `t.complete()` automatically. You can control the duration and easing with `t.duration` and `t.easing` (this must be a [valid CSS easing property](http://cubic-bezier.com/#.17,.67,.83,.67)). **NB** this method's signature will be changed in future! See [this issue](https://github.com/RactiveJS/Ractive/issues/340) for more info.
 
 * <b>`t.resetStyle()`</b>  
     Resets the style of an element to how it was when you found it. It's good practice to call this at the end of an intro transition - in many transitions, you'll be animating *from* some intro state *to* the state that `t.node` was in when it entered the DOM, which means you'll have redundant inline styles which should be removed.
