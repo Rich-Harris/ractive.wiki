@@ -166,15 +166,12 @@ boxAdaptor = {
     };
 
     // The wrapper we return is used by Ractive to interact with each box.
-    // It must have a `value` property, which is equal to the wrapped object,
-    // and it must have a `teardown` method and a `get` method.
+    // It must have a `teardown` method and a `get` method.
     //
     // If you want to be able to interact with the object via Ractive (e.g.
     // `ractive.set( 'boxes[0].width', 10 )` as well as the other way round,
     // then you should also provide `set` and `reset` methods.
     return {
-      value: box,
-
       // When a given Box instance is no longer relevant to Ractive, we
       // revert it to its normal state
       teardown: function () {
