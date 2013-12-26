@@ -16,6 +16,9 @@ For example, you might do something along these lines:
 // detect SVG support (thanks, http://stackoverflow.com/a/706590)
 hasSvgSupport = document.implementation.hasFeature('http://www.w3.org/TR/SVG11/feature#BasicStructure', '1.1');
 
+// note - as of Ractive 0.3.9, you can do this instead:
+hasSvgSupport = Ractive.svg;
+
 if ( hasSvgSupport ) {
   template = awesomeVectorGraphics;
 } else {
