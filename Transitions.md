@@ -138,6 +138,18 @@ Animates a style property, using CSS transitions.
 
 Resets the style of an element to how it was when you found it. Generally you won't need to use this directly, as it is called by `t.complete()` if the transition is an intro, unless you do `t.complete(true)`.
 
+### t.processParams( params[, defaults ])
+
+Interprets a parameters object or value according to the guidelines in the next section.
+
+* params  
+    `Object` or `Number` or `String`  
+    An object with parameters, or either a) a number, which will be treated as a duration in milliseconds, or b) one of `'fast'` or `'slow'`, which indicate a duration of 200 or 600 milliseconds respectively.
+
+* defaults  
+    `Object`  
+    The default options for the transition. Any options on this object that are not specified in the directive will be added to the return value.
+
 
 ## Parameters
 
