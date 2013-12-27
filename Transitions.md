@@ -55,26 +55,84 @@ A convenient way to get a particular style property for `t.node`. It uses `windo
 
 * **prop**  
     `String`  
-    The style property to get the value of, e.g. 'opacity'. The method will return the value.
+    The style property to get the value of, e.g. `'opacity'`. The method will return the value.
 
 ### t.getStyle( props )
 As above, but several properties simultaneously. Returns an `Object` containing a map of properties to values.
 
 * **props**
     `Array`  
-    A list of properties to get, e.g. ['width', 'height'].
+    A list of properties to get, e.g. `['width', 'height']`.
 
 
-### t.setStyle(
+### t.setStyle( prop, value )
 
-* <b>`t.setStyle(prop, value)`</b> *or* <b>`t.setStyle(props)`</b>  
-    Sets a style on `t.node`, e.g. `t.setStyle('color', 'red')`, or several simultaneously e.g. `t.setStyle({opacity: 0, transform: 'scale(0)'})`. Again, you don't need to worry about prefixes, and you can use camelcased or hyphenated property names.
+Sets a style on `t.node`. Again, you don't need to worry about prefixes, and you can use camelcased or hyphenated property names.
 
-* <b>`t.animateStyle(prop, value, options, complete)`</b>  
-    Animates to a map of properties, then calls `t.resetStyle()` and `t.complete()` automatically. You can control the duration and easing with `t.duration` and `t.easing` (this must be a [valid CSS easing property](http://cubic-bezier.com/#.17,.67,.83,.67)). **NB** this method's signature will be changed in future! See [this issue](https://github.com/RactiveJS/Ractive/issues/340) for more info.
+* **prop**  
+    `String`  
+    The style property to set, e.g. `'color'`
 
-* <b>`t.resetStyle()`</b>  
-    Resets the style of an element to how it was when you found it. It's good practice to call this at the end of an intro transition - in many transitions, you'll be animating *from* some intro state *to* the state that `t.node` was in when it entered the DOM, which means you'll have redundant inline styles which should be removed.
+* **value**  
+    The value to set it to, e.g. `'red'`
+
+### t.setStyle( props )
+
+Sets several styles simultaneously.
+
+* **props**  
+    `Object`  
+    A map of properties to values, e.g. `{opacity: 0, transform: 'scale(0)'}`
+
+
+### t.animateStyle(prop, value, options[, complete])
+
+Animates a style property, using CSS transitions.
+
+* **prop**  
+    `String`  
+    The style to animate.
+
+* **value**
+    The value to animate it to.
+
+* **options**  
+    `Object`  
+
+        * **duration**  
+        `Number`  
+        The duration of the animation, in milliseconds
+
+        * easing  
+        `String`  
+        Defaults to `'linear'`. Any [valid CSS timing function](http://cubic-bezier.com/#.17,.67,.83,.67), e.g. `ease-in-out`, or `cubic-bezier(.17,.67,.83,.67)`
+
+        * delay  
+        `Number`  
+        The number of milliseconds to wait before beginning the animation
+
+* complete  
+    `Function`
+    A callback function that will be called when the animation is complete (or immediately, if there are no changes)
+
+
+### t.animateStyle(props, options, complete)
+
+* **props**  
+    `Object`  
+    A map of properties to values.
+
+* **options**  
+    `Object`  
+    As above.
+
+* complete  
+    `Function`  
+    As above.
+
+### t.resetStyle()
+
+Resets the style of an element to how it was when you found it. Generally you won't need to use this directly, as it is called by `t.complete()` if the transition is an intro, unless you do `t.complete(true)`.
 
 
 ## Parameters
