@@ -55,7 +55,7 @@ Transition parameters (see below). You won't normally need this, as they are sup
 * <b>`t.complete()`</b>  
 You must call this within your transition function, otherwise Ractive has no idea whether a transition has finished or not
 
-* <b>`t.getStyle(prop)`</b>  
+* <b>`t.getStyle(prop)`</b> *or* <b>`t.getStyle(props)`</b>
     A convenient way to get a particular style property, or several properties simultaneously, for `t.node`. It uses `window.getComputedStyle()` (the [[legacy builds]] include a shim for old IE). If you pass a `String`, e.g. `t.getStyle('opacity')`, it will return the appropriate value; if you pass an `Array`, e.g. `t.getStyle(['width', 'height'])`, it will return an object with values mapped to property names.
 
     Prefixes are applied automatically, so do `t.getStyle('transform')`, not `t.getStyle('-webkit-transform')` or whatever. You can use either camelcased or hyphenated styles ('backgroundColor' or 'background-color').
@@ -63,7 +63,7 @@ You must call this within your transition function, otherwise Ractive has no ide
 * <b>`t.setStyle(prop, value)`</b>  
     Sets a style on `t.node`, e.g. `t.setStyle('color', 'red')`, or several simultaneously e.g. `t.setStyle({opacity: 0, transform: 'scale(0)'})`. Again, you don't need to worry about prefixes, and you can use camelcased or hyphenated property names.
 
-* <b>`t.animateStyle(props)`</b>  
+* <b>`t.animateStyle(prop, value, options, complete)`</b>  
     Animates to a map of properties, then calls `t.resetStyle()` and `t.complete()` automatically. You can control the duration and easing with `t.duration` and `t.easing` (this must be a [valid CSS easing property](http://cubic-bezier.com/#.17,.67,.83,.67)). **NB** this method's signature will be changed in future! See [this issue](https://github.com/RactiveJS/Ractive/issues/340) for more info.
 
 * <b>`t.resetStyle()`</b>  
