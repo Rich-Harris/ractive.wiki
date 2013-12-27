@@ -177,7 +177,7 @@ You can see the finished product at [this JSFiddle](http://jsfiddle.net/rich_har
 flashTransition = function ( t, params ) {
   var color, duration;
 
-  // Process parameters
+  // Process parameters (second argument provides defaults)
   params = t.processParams( params, {
     duration: 400,
     color: t.isIntro ? 'rgb(0,255,0)' : 'rgb(255,0,0)'
@@ -188,7 +188,7 @@ flashTransition = function ( t, params ) {
 
   // After the specified duration, call `t.complete()` to
   // signal that we've finished
-  setTimeout( t.complete, duration );
+  setTimeout( t.complete, params.duration );
 };
 ```
 
