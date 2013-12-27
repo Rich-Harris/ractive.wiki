@@ -35,12 +35,10 @@ var flashTransition = function ( t ) {
 
 The `t` object has a few properties and methods designed to make creating transitions easier.
 
-### Properties
-
-* **`t.node`**  
+### t.node 
 The node that's entering or leaving the DOM
 
-* **`t.isIntro`**  
+### t.isIntro
 Should be self-explanatory...
 
 * **`t.name`**  
