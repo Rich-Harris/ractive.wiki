@@ -47,8 +47,12 @@ The name of the transition (in our example, 'flash')
 ### t.params
 Transition parameters (see below). You won't normally need this, as they are supplied as arguments to the function.
 
-### t.complete()
+### t.complete( noReset )
 You must call this within your transition function, otherwise Ractive has no idea whether a transition has finished or not
+
+* noReset  
+    `Boolean`  
+    Defaults to `false`. Generally, you won't need this. If `true`, `t.resetStyle()` (see below) is not called, even if this is an intro transition.
 
 ### t.getStyle( prop )
 A convenient way to get a particular style property for `t.node`. It uses `window.getComputedStyle()` (the [[legacy builds]] include a shim for old IE). Prefixes are applied automatically, so do `t.getStyle('transform')`, not `t.getStyle('-webkit-transform')` or whatever. You can use either camelcased or hyphenated styles ('backgroundColor' or 'background-color').
@@ -99,15 +103,15 @@ Animates a style property, using CSS transitions.
 * **options**  
     `Object`  
 
-        * **duration**  
+    * **duration**  
         `Number`  
         The duration of the animation, in milliseconds
 
-        * easing  
+    * easing  
         `String`  
         Defaults to `'linear'`. Any [valid CSS timing function](http://cubic-bezier.com/#.17,.67,.83,.67), e.g. `ease-in-out`, or `cubic-bezier(.17,.67,.83,.67)`
 
-        * delay  
+    * delay  
         `Number`  
         The number of milliseconds to wait before beginning the animation
 
