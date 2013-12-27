@@ -47,7 +47,7 @@ The name of the transition (in our example, 'flash')
 ### t.params
 Transition parameters (see below). You won't normally need this, as they are supplied as arguments to the function.
 
-### t.complete( noReset )
+### t.complete([ noReset ])
 You must call this within your transition function, otherwise Ractive has no idea whether a transition has finished or not
 
 * noReset  
