@@ -41,22 +41,31 @@ The node that's entering or leaving the DOM
 ### t.isIntro
 Should be self-explanatory...
 
-* **`t.name`**  
+### t.name
 The name of the transition (in our example, 'flash')
 
-* **`t.params`**  
+### t.params
 Transition parameters (see below). You won't normally need this, as they are supplied as arguments to the function.
 
-
-### Methods
-
-* <b>`t.complete()`</b>  
+### t.complete()
 You must call this within your transition function, otherwise Ractive has no idea whether a transition has finished or not
 
-* <b>`t.getStyle(prop)`</b> *or* <b>`t.getStyle(props)`</b>  
-    A convenient way to get a particular style property, or several properties simultaneously, for `t.node`. It uses `window.getComputedStyle()` (the [[legacy builds]] include a shim for old IE). If you pass a `String`, e.g. `t.getStyle('opacity')`, it will return the appropriate value; if you pass an `Array`, e.g. `t.getStyle(['width', 'height'])`, it will return an object with values mapped to property names.
+### t.getStyle( prop )
+A convenient way to get a particular style property for `t.node`. It uses `window.getComputedStyle()` (the [[legacy builds]] include a shim for old IE). Prefixes are applied automatically, so do `t.getStyle('transform')`, not `t.getStyle('-webkit-transform')` or whatever. You can use either camelcased or hyphenated styles ('backgroundColor' or 'background-color').
 
-    Prefixes are applied automatically, so do `t.getStyle('transform')`, not `t.getStyle('-webkit-transform')` or whatever. You can use either camelcased or hyphenated styles ('backgroundColor' or 'background-color').
+* **prop**  
+    `String`  
+    The style property to get the value of, e.g. 'opacity'. The method will return the value.
+
+### t.getStyle( props )
+As above, but several properties simultaneously. Returns an `Object` containing a map of properties to values.
+
+* **props**
+    `Array`  
+    A list of properties to get, e.g. ['width', 'height'].
+
+
+### t.setStyle(
 
 * <b>`t.setStyle(prop, value)`</b> *or* <b>`t.setStyle(props)`</b>  
     Sets a style on `t.node`, e.g. `t.setStyle('color', 'red')`, or several simultaneously e.g. `t.setStyle({opacity: 0, transform: 'scale(0)'})`. Again, you don't need to worry about prefixes, and you can use camelcased or hyphenated property names.
