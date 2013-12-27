@@ -161,7 +161,7 @@ Users of your transition can pass parameters like so:
 
 In this case, the transition function's second argument will be an object with a `duration` property, whose value is whatever `transitionDuration` is at the time the transition happens, and a `color` property whose value is `"blue"`.
 
-By convention, if a user passes a single numeric argument, or the string 'fast' or 'slow', it should be treated as a duration:
+By convention, if a user passes a single numeric argument, or the string 'fast' or 'slow', it should be treated as a duration. You can use `t.processParams(params)` to do this.
 
 ```html
 <p intro='flash:500'>this text will flash green (default colour) for 500 milliseconds</p>
@@ -177,39 +177,18 @@ You can see the finished product at [this JSFiddle](http://jsfiddle.net/rich_har
 flashTransition = function ( t, params ) {
   var color, duration;
 
-  // First, we need to know how long the transition should last
-  if ( typeof params === 'number' ) {
-    // Support e.g. `intro="flash:600"`
-    duration = params;
-  } else if ( typeof params === 'string' ) {
-    // Support e.g. `intro="flash:slow"`
-    if ( params === 'fast' ) {
-      duration = 200;
-    } else if ( params === 'slow' ) {
-      duration = 600;
-    } else {
-      duration = 400;  // 400 milliseconds is default
-    }
-  } else {
-    // Support e.g. `intro="flash:{duration:300}"`
-    params = params || {};
-    duration = params.duration || 400;  // 400 milliseconds is default
-  }
+  // Process parameters
+  params = t.processParams( params, {
+    duration: 400,
+    color: t.isIntro ? 'rgb(0,255,0)' : 'rgb(255,0,0)'
+  });
 
   // Then, we execute the transition itself
-  color = params.color || ( t.isIntro ? 'rgb(0,255,0)' : 'rgb(255,0,0)' );
+  t.setStyle( 'color', params.color );
 
-  t.setStyle( 'color', color );
-
-  // After the specified duration, reset the style (if we're introing)
-  // then call `t.complete()` to signal that we've finished
-  setTimeout( function () {
-    if ( t.isIntro ) {
-      t.resetStyle();
-    }
-
-    t.complete();
-  }, duration );
+  // After the specified duration, call `t.complete()` to
+  // signal that we've finished
+  setTimeout( t.complete, duration );
 };
 ```
 
