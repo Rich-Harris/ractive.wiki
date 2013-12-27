@@ -59,7 +59,7 @@ A convenient way to get a particular style property for `t.node`. It uses `windo
 
 * **prop**  
     `String`  
-    The style property to get the value of, e.g. `'opacity'`. The method will return the value.
+    The style property to get the value of, e.g. `'opacity'`
 
 ### t.getStyle( props )
 As above, but several properties simultaneously. Returns an `Object` containing a map of properties to values.
