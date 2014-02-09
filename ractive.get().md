@@ -1,7 +1,1 @@
-> [Wiki](Home) ▸ [[API reference]] ▸ [[ractive.get()]]
-
-### ractive.get( keypath )
-Returns the value at `keypath` (see [[Keypaths]])
-
-### ractive.get()
-Returns all data (the equivalent of `ractive.data`)
+This page has been moved to [docs.ractivejs.org](http://docs.ractivejs.org/latest/ractive-get).

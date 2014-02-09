@@ -1,5 +1,1 @@
-> [Wiki](Home) ▸ [[Notes]]
-
-* [[Valid selectors]]
-* [[Preparsing]]
-* [[How Ractive differs from Mustache]]
+This page has been moved to [docs.ractivejs.org](http://docs.ractivejs.org/latest/notes).

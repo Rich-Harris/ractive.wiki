@@ -1,3 +1,1 @@
-> [Wiki](Home) ▸ [[Troubleshooting]]
-
-* [[SVG and older browsers]]
+This page has been moved to [docs.ractivejs.org](http://docs.ractivejs.org/latest/troubleshooting).

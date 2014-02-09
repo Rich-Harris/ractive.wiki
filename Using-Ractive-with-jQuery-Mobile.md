@@ -1,3 +1,1 @@
-> [Wiki](Home) ▸ [[Tips]] ▸ [[Using Ractive with jQuery Mobile]]
-
-[Sergio Castillo](http://twitter.com/scyrizales) has made a jQuery mobile plugin, which you can [see in action on this JSFiddle](http://jsfiddle.net/scyrizales/RHL9z/).
+This page has been moved to [docs.ractivejs.org](http://docs.ractivejs.org/latest/using-ractive-with-jquery-mobile).
