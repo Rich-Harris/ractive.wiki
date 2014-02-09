@@ -1,22 +1,16 @@
-Ractive wiki - under construction
----------------------------------
+Documentation
+-------------
 
-* [[60 second setup]]
-* [[Glossary]]
-* [[Tips]]
-* [[Plugins]]
-* [[API reference]]
-* [[Mustaches]]
-* [[Troubleshooting]]
+See [docs.ractivejs.org](http://docs.ractivejs.org/latest) for up-to-date documentation.
 
-Community contributions
------------------------
+Plugins
+-------
 
-* [Event definitions](wiki/Community-event-definitions)
+Visit the [[plugins]] page to find links to Ractive plugins, or to add your own.
 
 Other links
 -----------
 
 * [Main site](http://ractivejs.org)
 * [Tutorials](http://learn.ractivejs.org)
-* [Examples] (http://www.ractivejs.org/examples/)
+* [Examples] (http://examples.ractivejs.org/)
