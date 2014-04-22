@@ -1,1 +1,1 @@
-This page has been moved to [docs.ractivejs.org](http://docs.ractivejs.org/latest/api-reference).
+This page has been moved to [docs.ractivejs.org](http://docs.ractivejs.org/latest/get-started).
