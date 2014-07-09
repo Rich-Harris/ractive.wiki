@@ -1,1 +1,1 @@
-This page has been moved to [docs.ractivejs.org](http://docs.ractivejs.org/latest/plugin-apis).
+This page has been moved to [docs.ractivejs.org](http://docs.ractivejs.org/latest/writing-plugins).
