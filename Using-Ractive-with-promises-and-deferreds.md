@@ -1,1 +1,0 @@
-This page has been moved to [docs.ractivejs.org](http://docs.ractivejs.org/latest/using-ractive-with-promises-and-deferreds).
