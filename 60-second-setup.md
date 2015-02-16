@@ -1,1 +1,1 @@
-### *** ** dsdfsdfsdfds
+-This page has been moved to [ractivejs.org](http://www.ractivejs.org/60-second-setup).
